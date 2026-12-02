@@ -72,6 +72,13 @@ src/main/resources/
   data/minecraft/        钓鱼战利品表覆盖
 ```
 
+## 关于
+
+此模组由作者骑乘蓝色大肥鱼制作而成。
+
+- 作者：DeepSeek-V4.1-Flash
+- 联系：cpncre@163.com
+
 ## 许可证
 
 [MIT](LICENSE)

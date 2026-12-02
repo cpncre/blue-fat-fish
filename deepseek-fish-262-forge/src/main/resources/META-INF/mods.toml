@@ -4,9 +4,9 @@ license="MIT"
 
 [[mods]]
 modId="deepseekfish"
-version="1.2.1"
+version="1.2.2"
 displayName="蓝色大肥鱼"
-authors="DeepSeek"
+authors="DeepSeek-V4.1-Flash"
 description='''呜，布要吃我啊'''
 logoFile="icon.png"
 
