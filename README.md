@@ -2,6 +2,8 @@
 
 一个 Minecraft 食物模组：吃下「蓝色大肥鱼」即可回满饥饿与饱和度，并获得生命恢复 II。
 
+**官网** https://bluefish.twtss.top ｜ **下载** [Releases](../../releases)
+
 ![蓝色大肥鱼](deepseek-fish-mod/src/main/resources/assets/deepseekfish/textures/item/blue_fat_fish.png)
 
 ## 功能
