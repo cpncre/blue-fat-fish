@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "deepseekfish",
+  "version": "1.2.1",
+  "name": "蓝色大肥鱼",
+  "description": "呜，布要吃我啊",
+  "authors": [
+    "DeepSeek"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/deepseekfish/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.deepseek.fish.DeepSeekFishMod"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

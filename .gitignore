@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# 运行目录（开发服务器生成的世界存档、日志）
+run/
+
+# 构建过程产物
+build-downloads.md
+build.log
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地环境
+*.hprof
+local.properties
+
+# 项目内部文件（不进公开仓库）
+.workbuddy/
+HANDOFF-blue-fat-fish.md
+_buildlogs/
+_backup/
+dist-26x/
+desktop-mod/

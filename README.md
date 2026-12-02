@@ -1,0 +1,77 @@
+# 蓝色大肥鱼 (Blue Fat Fish)
+
+一个 Minecraft 食物模组：吃下「蓝色大肥鱼」即可回满饥饿与饱和度，并获得生命恢复 II。
+
+![蓝色大肥鱼](deepseek-fish-mod/src/main/resources/assets/deepseekfish/textures/item/blue_fat_fish.png)
+
+## 功能
+
+| 特性 | 说明 |
+|---|---|
+| 回满饥饿 | 饥饿值 +20，饱和度 +20 |
+| 生命恢复 II | 食用后获得 2 分钟（2400 tick）生命恢复 II |
+| 随时可食 | 饥饿值满时仍可食用 |
+| 堆叠 | 上限 64 |
+| 合成 | 任意生鱼（鳕鱼 / 鲑鱼 / 热带鱼 / 河豚）+ 蓝色染料，无序合成 |
+| 钓鱼 | 钓鱼战利品表 40% 概率产出 |
+| 成就 | 首次食用解锁「蓝色大肥鱼的眷顾」 |
+
+物品提示语：`呜，布要吃我啊`
+
+## 支持版本
+
+| Minecraft | 加载器 | 工程目录 |
+|---|---|---|
+| 26.3 | Fabric | `deepseek-fish-mod` |
+| 26.2 | Fabric | `deepseek-fish-262-fabric` |
+| 26.1.2 | Fabric | `deepseek-fish-fabric-26_1_2` |
+| 26.1.1 | Fabric | `deepseek-fish-fabric-26_1_1` |
+| 26.1 | Fabric | `deepseek-fish-fabric-26_1` |
+| 26.2 | Forge | `deepseek-fish-262-forge` |
+
+Fabric 工程统一使用 Fabric Loader 0.20.1 与 Java 25，Fabric API 版本随 MC 版本对应。
+
+> 另附 `deepseek-fish-forge`（Minecraft 1.20.1 Forge）源码，仅作历史保留，已不再维护。
+> 同一个 `mods` 目录只能放一个版本，否则会因 modId 相同而冲突。
+
+## 安装
+
+1. 从 [Releases](../../releases) 下载对应 Minecraft 版本与加载器的 jar
+2. 放入游戏目录的 `mods/` 文件夹
+3. Fabric 端需要同时安装对应版本的 Fabric API
+
+## 从源码构建
+
+需要 JDK 25 与 Gradle 9.8.0。
+
+```bash
+# Fabric 工程（以 26.2 为例）
+cd deepseek-fish-262-fabric
+gradle build --no-daemon
+
+# Forge 26.2
+cd deepseek-fish-262-forge
+gradle build --no-daemon
+```
+
+产物位于各工程的 `build/libs/` 目录。
+
+## 目录结构
+
+每个工程为一套独立的 Gradle 构建，源码结构如下：
+
+```
+src/main/java/com/deepseek/fish/
+  DeepSeekFishMod.java   模组入口
+  ModItems.java          物品注册、食物属性、创造模式物品栏
+  BlueFatFishItem.java   物品提示语
+
+src/main/resources/
+  assets/deepseekfish/   贴图、模型、语言文件
+  data/deepseekfish/     配方、成就、物品标签
+  data/minecraft/        钓鱼战利品表覆盖
+```
+
+## 许可证
+
+[MIT](LICENSE)

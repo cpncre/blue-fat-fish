@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#deepseekfish:raw_fishes",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "deepseekfish:blue_fat_fish",
+    "count": 1
+  }
+}

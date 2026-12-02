@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="deepseekfish"
+version="1.0.0"
+displayName="蓝色大肥鱼"
+authors="DeepSeek"
+description='''蓝色大肥鱼是ds的热门形象模组'''
+logoFile="icon.png"
+
+[[dependencies.deepseekfish]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.deepseekfish]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
