@@ -30,10 +30,10 @@
 | 26.1.1 | Fabric | `deepseek-fish-fabric-26_1_1` |
 | 26.1 | Fabric | `deepseek-fish-fabric-26_1` |
 | 26.2 | Forge | `deepseek-fish-262-forge` |
+| 1.20.1 | Forge | `deepseek-fish-forge` |
 
 Fabric 工程统一使用 Fabric Loader 0.20.1 与 Java 25，Fabric API 版本随 MC 版本对应。
 
-> 另附 `deepseek-fish-forge`（Minecraft 1.20.1 Forge）源码，仅作历史保留，已不再维护。
 > 同一个 `mods` 目录只能放一个版本，否则会因 modId 相同而冲突。
 
 ## 安装
