@@ -1,0 +1,28 @@
+{
+  "parent": "deepseekfish:powerful_fish",
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "killed"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "deepseekfish:bedrock_steel_helmet_fish"
+    },
+    "title": {
+      "translate": "advancement.deepseekfish.very_powerful_fish"
+    },
+    "description": {
+      "translate": "advancement.deepseekfish.very_powerful_fish.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

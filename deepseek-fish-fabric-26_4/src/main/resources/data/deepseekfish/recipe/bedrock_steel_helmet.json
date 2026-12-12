@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IDI",
+    "OXO",
+    "GHG"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "D": "minecraft:diamond",
+    "O": "minecraft:obsidian",
+    "X": "minecraft:diamond_block",
+    "G": "minecraft:gold_block",
+    "H": "deepseekfish:steel_helmet"
+  },
+  "result": {
+    "id": "deepseekfish:bedrock_steel_helmet",
+    "count": 1
+  }
+}

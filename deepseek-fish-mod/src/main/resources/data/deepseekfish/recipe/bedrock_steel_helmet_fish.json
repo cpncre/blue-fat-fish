@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F",
+    "B"
+  ],
+  "key": {
+    "B": "deepseekfish:bedrock_steel_helmet",
+    "F": "deepseekfish:blue_fat_fish"
+  },
+  "result": {
+    "id": "deepseekfish:bedrock_steel_helmet_fish",
+    "count": 1,
+    "components": {
+      "minecraft:enchantments": {
+        "minecraft:knockback": 1
+      }
+    }
+  }
+}
