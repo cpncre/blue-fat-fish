@@ -224,16 +224,9 @@
   }
   .cell.filled{background:rgba(94,200,242,.08);border-color:rgba(155,227,255,.26)}
   .cellimg{width:34px;height:34px;image-rendering:pixelated}
-  .mat{width:24px;height:24px;border-radius:3px;display:block}
-  .mat-iron{background:linear-gradient(160deg,#e8eef2,#a9b8c4)}
-  .mat-diamond{background:linear-gradient(160deg,#8ff5f0,#3fc9d4)}
-  .mat-diamondblock{background:linear-gradient(160deg,#5be0d8,#2a9aa8)}
-  .mat-obsidian{background:linear-gradient(160deg,#3b2d52,#120c1e)}
-  .mat-gold{background:linear-gradient(160deg,#ffe58a,#d8a520)}
-  .ingot{
-    width:26px;height:20px;border-radius:3px;
-    background:linear-gradient(160deg,#e8eef2,#a9b8c4);
-    box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);
+  .blockimg{
+    width:28px;height:28px;image-rendering:pixelated;display:block;border-radius:2px;
+    box-shadow:1px 1px 0 rgba(0,0,0,.45), inset -1px -1px 0 rgba(0,0,0,.16), inset 1px 1px 0 rgba(255,255,255,.10);
   }
   .arrow{color:var(--accent);font-size:1.3rem}
 
@@ -451,11 +444,11 @@
         <div class="craft">
           <div class="craftgrid">
             <div class="cell"></div>
-            <div class="cell filled"><span class="ingot"></span></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_ingot.png" alt="铁锭"></div>
             <div class="cell"></div>
-            <div class="cell filled"><span class="ingot"></span></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_ingot.png" alt="铁锭"></div>
             <div class="cell"></div>
-            <div class="cell filled"><span class="ingot"></span></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_ingot.png" alt="铁锭"></div>
           </div>
           <span class="arrow">→</span>
           <div class="slot slot-result"><img src="tex/steel_helmet.png" alt="钢盔"></div>
@@ -485,15 +478,15 @@
         <h3>磐石·钢盔</h3>
         <div class="craft">
           <div class="craftgrid">
-            <div class="cell filled"><span class="mat mat-iron"></span></div>
-            <div class="cell filled"><span class="mat mat-diamond"></span></div>
-            <div class="cell filled"><span class="mat mat-iron"></span></div>
-            <div class="cell filled"><span class="mat mat-obsidian"></span></div>
-            <div class="cell filled"><span class="mat mat-diamondblock"></span></div>
-            <div class="cell filled"><span class="mat mat-obsidian"></span></div>
-            <div class="cell filled"><span class="mat mat-gold"></span></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_block.png" alt="铁块"></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_diamond.png" alt="钻石"></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_block.png" alt="铁块"></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_obsidian.png" alt="黑曜石"></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_diamond_block.png" alt="钻石块"></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_obsidian.png" alt="黑曜石"></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_gold_block.png" alt="金块"></div>
             <div class="cell filled"><img class="cellimg" src="tex/steel_helmet.png" alt="钢盔"></div>
-            <div class="cell filled"><span class="mat mat-gold"></span></div>
+            <div class="cell filled"><img class="blockimg" src="tex/mc_gold_block.png" alt="金块"></div>
           </div>
           <span class="arrow">→</span>
           <div class="slot slot-result"><img src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
