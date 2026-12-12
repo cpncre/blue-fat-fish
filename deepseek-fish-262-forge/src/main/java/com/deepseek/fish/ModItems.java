@@ -35,9 +35,26 @@ public final class ModItems {
             .food(BLUE_FAT_FISH_FOOD, BLUE_FAT_FISH_CONSUMABLE)
             .stacksTo(64)));
 
+    /** 钢盔：合成材料，由三块铁锭扣成倒 V 形。 */
+    public static final RegistryObject<Item> STEEL_HELMET = ITEMS.register("steel_helmet",
+        () -> new Item(new Item.Properties()
+            .setId(ITEMS.key("steel_helmet"))
+            .stacksTo(64)));
+
+    /** 钢盔大肥鱼：钢盔扣在蓝色大肥鱼头上，食物属性与蓝鱼一致。 */
+    public static final RegistryObject<Item> STEEL_HELMET_FISH = ITEMS.register("steel_helmet_fish",
+        () -> new Item(new Item.Properties()
+            .setId(ITEMS.key("steel_helmet_fish"))
+            .food(BLUE_FAT_FISH_FOOD, BLUE_FAT_FISH_CONSUMABLE)
+            .stacksTo(64)));
+
     static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(BLUE_FAT_FISH);
+            event.accept(STEEL_HELMET_FISH);
+        }
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(STEEL_HELMET);
         }
     }
 

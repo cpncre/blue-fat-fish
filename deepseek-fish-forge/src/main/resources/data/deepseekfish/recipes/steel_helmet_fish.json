@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "H",
+    "F"
+  ],
+  "key": {
+    "H": {
+      "item": "deepseekfish:steel_helmet"
+    },
+    "F": {
+      "item": "deepseekfish:blue_fat_fish"
+    }
+  },
+  "result": {
+    "item": "deepseekfish:steel_helmet_fish",
+    "count": 1
+  }
+}
