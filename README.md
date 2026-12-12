@@ -24,6 +24,7 @@
 
 | Minecraft | 加载器 | 工程目录 |
 |---|---|---|
+| 26.4 | Fabric | `deepseek-fish-fabric-26_4` |
 | 26.3 | Fabric | `deepseek-fish-mod` |
 | 26.2 | Fabric | `deepseek-fish-262-fabric` |
 | 26.1.2 | Fabric | `deepseek-fish-fabric-26_1_2` |

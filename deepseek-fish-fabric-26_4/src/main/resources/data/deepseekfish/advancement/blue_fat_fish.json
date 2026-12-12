@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "eat_blue_fat_fish": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "deepseekfish:blue_fat_fish"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "eat_blue_fat_fish"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "display": {
+    "background": "minecraft:textures/gui/advancements/backgrounds/husbandry.png",
+    "icon": {
+      "id": "deepseekfish:blue_fat_fish"
+    },
+    "title": {
+      "translate": "advancement.deepseekfish.blue_fat_fish"
+    },
+    "description": {
+      "translate": "advancement.deepseekfish.blue_fat_fish.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}
