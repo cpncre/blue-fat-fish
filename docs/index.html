@@ -211,7 +211,7 @@
     font-size:.66rem;color:var(--muted);text-align:center;line-height:1.25;
   }
   .slot svg{width:26px;height:26px}
-  .slotimg{width:26px;height:26px;image-rendering:pixelated;margin-bottom:2px}
+  .slotimg{width:26px;height:26px;object-fit:contain;margin-bottom:2px}
   .slot-result{
     width:72px;height:72px;border-color:rgba(94,200,242,.5);
     background:rgba(94,200,242,.09);box-shadow:0 0 22px rgba(94,200,242,.16);
@@ -226,7 +226,7 @@
   .cell.filled{background:rgba(94,200,242,.08);border-color:rgba(155,227,255,.26)}
   .cellimg{width:34px;height:34px;image-rendering:pixelated}
   .blockimg{
-    width:32px;height:32px;image-rendering:pixelated;display:block;border-radius:2px;
+    width:32px;height:32px;object-fit:contain;display:block;border-radius:2px;
     box-shadow:1px 1px 0 rgba(0,0,0,.45), inset -1px -1px 0 rgba(0,0,0,.16), inset 1px 1px 0 rgba(255,255,255,.10);
   }
   .arrow{color:var(--accent);font-size:1.3rem}
@@ -392,12 +392,12 @@
         <h3>合成配方</h3>
         <div class="craft">
           <div class="slot">
-            <img class="slotimg" src="tex/mc_cod.png" alt="生鱼">
+            <img class="slotimg" src="https://zh.minecraft.wiki/images/Invicon_Raw_Cod.png?99679" onerror="this.onerror=null;this.src='tex/mc_cod.png'" alt="生鱼">
             任意生鱼
           </div>
           <span class="plus">+</span>
           <div class="slot">
-            <img class="slotimg" src="tex/mc_blue_dye.png" alt="蓝色染料">
+            <img class="slotimg" src="https://zh.minecraft.wiki/images/Invicon_Blue_Dye_Revision_2.png?d22ab" onerror="this.onerror=null;this.src='tex/mc_blue_dye.png'" alt="蓝色染料">
             蓝色染料
           </div>
           <span class="arrow">→</span>
@@ -440,11 +440,11 @@
         <div class="craft">
           <div class="craftgrid">
             <div class="cell"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_ingot.png" alt="铁锭"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Iron_Ingot.png?2676e" onerror="this.onerror=null;this.src='tex/mc_iron_ingot.png'" alt="铁锭"></div>
             <div class="cell"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_ingot.png" alt="铁锭"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Iron_Ingot.png?2676e" onerror="this.onerror=null;this.src='tex/mc_iron_ingot.png'" alt="铁锭"></div>
             <div class="cell"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_ingot.png" alt="铁锭"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Iron_Ingot.png?2676e" onerror="this.onerror=null;this.src='tex/mc_iron_ingot.png'" alt="铁锭"></div>
           </div>
           <span class="arrow">→</span>
           <div class="slot slot-result"><img src="tex/steel_helmet.png" alt="钢盔"></div>
@@ -474,15 +474,15 @@
         <h3>磐石·钢盔</h3>
         <div class="craft">
           <div class="craftgrid">
-            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_block_3d.png" alt="铁块"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_diamond.png" alt="钻石"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_iron_block_3d.png" alt="铁块"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_obsidian_3d.png" alt="黑曜石"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_diamond_block_3d.png" alt="钻石块"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_obsidian_3d.png" alt="黑曜石"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_gold_block_3d.png" alt="金块"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Block_of_Iron.png?ab31f" onerror="this.onerror=null;this.src='tex/mc_iron_block_3d.png'" alt="铁块"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Diamond.png?09379" onerror="this.onerror=null;this.src='tex/mc_diamond.png'" alt="钻石"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Block_of_Iron.png?ab31f" onerror="this.onerror=null;this.src='tex/mc_iron_block_3d.png'" alt="铁块"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Obsidian.png?be5b2" onerror="this.onerror=null;this.src='tex/mc_obsidian_3d.png'" alt="黑曜石"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Block_of_Diamond.png?abd93" onerror="this.onerror=null;this.src='tex/mc_diamond_block_3d.png'" alt="钻石块"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Obsidian.png?be5b2" onerror="this.onerror=null;this.src='tex/mc_obsidian_3d.png'" alt="黑曜石"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Block_of_Gold.png?e4689" onerror="this.onerror=null;this.src='tex/mc_gold_block_3d.png'" alt="金块"></div>
             <div class="cell filled"><img class="cellimg" src="tex/steel_helmet.png" alt="钢盔"></div>
-            <div class="cell filled"><img class="blockimg" src="tex/mc_gold_block_3d.png" alt="金块"></div>
+            <div class="cell filled"><img class="blockimg" src="https://zh.minecraft.wiki/images/Invicon_Block_of_Gold.png?e4689" onerror="this.onerror=null;this.src='tex/mc_gold_block_3d.png'" alt="金块"></div>
           </div>
           <span class="arrow">→</span>
           <div class="slot slot-result"><img src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
