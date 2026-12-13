@@ -37,6 +37,21 @@ def find_gh():
 
 
 def fetch_releases():
+    # 有 token 时优先走 REST（Actions 环境没有 gh CLI）
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        import urllib.request
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{REPO}/releases?per_page=100",
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "User-Agent": "blue-fat-fish-stats",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
     gh = find_gh()
     if gh:
         r = subprocess.run(
