@@ -57,8 +57,9 @@
     background-image:linear-gradient(rgba(155,227,255,.045) 1px,transparent 1px),
                      linear-gradient(90deg,rgba(155,227,255,.045) 1px,transparent 1px);
     background-size:56px 56px;
-    mask-image:radial-gradient(circle at 50% 22%,#000 0%,transparent 78%);
-    -webkit-mask-image:radial-gradient(circle at 50% 22%,#000 0%,transparent 78%);
+    opacity:.55;
+    transform:translateZ(0);
+    contain:paint;
   }
   .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px}
 
@@ -68,12 +69,14 @@
   .fish-stage::before{
     content:"";position:absolute;width:340px;height:340px;border-radius:50%;
     background:radial-gradient(circle,rgba(94,200,242,.30),rgba(94,200,242,0) 68%);
-    filter:blur(6px);animation:breathe 5.5s ease-in-out infinite;
+    animation:breathe 5.5s ease-in-out infinite;
+    will-change:transform,opacity;
   }
   .fish{
     width:200px;height:200px;image-rendering:pixelated;position:relative;
-    filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));
     animation:float 4.6s ease-in-out infinite;
+    will-change:transform;
   }
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
   @keyframes breathe{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.14);opacity:1}}
@@ -83,7 +86,7 @@
     line-height:1.1;
     background:linear-gradient(180deg,#ffffff 0%, #bfe9ff 46%, #5ec8f2 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 4px 18px rgba(94,200,242,.32));
+    filter:drop-shadow(0 3px 10px rgba(94,200,242,.26));
   }
   .latin{
     margin-top:12px;font-size:.76rem;letter-spacing:.52em;color:var(--muted);
