@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据 · 蓝色大肥鱼</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="128x128" href="../icon.png">
+<style>
+  :root{
+    --deep:#040c14; --deep2:#071826; --accent:#5ec8f2; --accent2:#9be3ff;
+    --gold:#ffd166; --text:#d8ecf7; --muted:#7fa6bd;
+    --line:rgba(155,227,255,.14); --card:rgba(255,255,255,.032);
+    --mint:#9ee6c4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--text);line-height:1.7;
+    background:
+      radial-gradient(900px 520px at 50% -10%, #15527c 0%, rgba(21,82,124,0) 62%),
+      linear-gradient(180deg,var(--deep2) 0%, var(--deep) 60%, #02080e 100%);
+    min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(4,12,20,.86);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:860px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
+  .back{font-size:.84rem;font-weight:700;color:var(--muted)}
+  .back:hover{color:var(--accent2)}
+  .bar .t{font-size:.74rem;color:var(--muted);letter-spacing:.14em}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px 60px}
+
+  header{padding:44px 0 26px}
+  header h1{font-size:clamp(1.6rem,4.4vw,2.1rem);font-weight:800;letter-spacing:.02em}
+  header p{margin-top:8px;font-size:.86rem;color:var(--muted)}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 30px}
+  .kpi{
+    padding:16px 18px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);
+  }
+  .kpi .k{font-size:.7rem;letter-spacing:.14em;color:var(--muted);font-weight:700}
+  .kpi .v{font-size:1.7rem;font-weight:800;color:var(--accent2);line-height:1.25;margin-top:4px}
+  .kpi .v small{font-size:.78rem;font-weight:600;color:var(--muted);margin-left:4px}
+  .kpi.hi .v{color:var(--gold)}
+
+  h2{font-size:1rem;font-weight:800;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+  h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(94,200,242,.14)}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+  .tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .tbl th{color:var(--muted);font-weight:700;font-size:.74rem;letter-spacing:.06em}
+  .tbl td{color:#b9d4e4}
+  .tbl td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--accent2);font-weight:700}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .tag{
+    font-size:.7rem;padding:1px 7px;border-radius:999px;
+    background:rgba(94,200,242,.12);color:var(--accent2);
+  }
+  .tbl .tag.forge{background:rgba(255,209,102,.12);color:var(--gold)}
+
+  .bars{display:grid;gap:9px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:78px 1fr 46px;gap:10px;align-items:center;font-size:.8rem}
+  .bar-row .lb{color:var(--muted)}
+  .bar-row .tr{height:8px;border-radius:999px;background:rgba(255,255,255,.05);overflow:hidden}
+  .bar-row .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2d7fa6,#5ec8f2)}
+  .bar-row .vl{text-align:right;color:var(--accent2);font-weight:700;font-variant-numeric:tabular-nums}
+
+  .note{
+    margin-top:26px;padding:13px 15px;border-radius:11px;font-size:.8rem;
+    color:var(--muted);background:rgba(255,209,102,.06);border-left:3px solid var(--gold);
+  }
+  .note b{color:var(--gold)}
+  .pending{
+    margin-top:12px;padding:16px;border-radius:12px;border:1px dashed var(--line);
+    font-size:.82rem;color:var(--muted);text-align:center;
+  }
+  .err{color:#ff9aa9;font-size:.85rem;padding:12px 0}
+  .skeleton{color:var(--muted);font-size:.85rem;padding:12px 0}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="back" href="../">← 回到主页</a>
+    <span class="t">STATS</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>数据面板</h1>
+    <p>下载量实时取自 GitHub Releases，访客统计见下方说明。</p>
+  </header>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi"><div class="k">总下载</div><div class="v" id="kTotal">—</div></div>
+    <div class="kpi"><div class="k">版本数</div><div class="v" id="kVer">—</div></div>
+    <div class="kpi"><div class="k">最新版下载</div><div class="v" id="kLatest">—</div></div>
+    <div class="kpi hi"><div class="k">单文件最高</div><div class="v" id="kMax">—</div></div>
+  </div>
+
+  <h2>各版本下载</h2>
+  <div id="verBox"><p class="skeleton">正在读取 GitHub Releases…</p></div>
+
+  <h2>平台分布（全部版本累计）</h2>
+  <div class="bars" id="platBox"><p class="skeleton">加载中…</p></div>
+
+  <h2>最新版本明细</h2>
+  <div id="detailBox"><p class="skeleton">加载中…</p></div>
+
+  <h2>访客统计</h2>
+  <div class="pending" id="visitBox">
+    访客统计尚未接入。<br>
+    需要先选择统计服务（Cloudflare Web Analytics / 国内统计 / 自建），接入后这里会显示访问量。
+  </div>
+
+  <p class="note">
+    <b>说明</b>：下载量来自 GitHub 的附件计数，只统计 <b>Releases 里的 jar 下载</b>，
+    不含网页浏览、也不含通过其他渠道分发的数量。GitHub Pages 本身不提供访客数据。
+  </p>
+</div>
+
+<script>
+(function(){
+  var API = 'https://api.github.com/repos/cpncre/blue-fat-fish/releases?per_page=100';
+
+  function fmt(n){ return n.toLocaleString('zh-CN'); }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function parsePlat(name){
+    if (/forge-26/.test(name)) return 'Forge 26.2';
+    if (/forge-1\.20\.1/.test(name)) return 'Forge 1.20.1';
+    var m = name.match(/fabric-([\d.]+)/);
+    return m ? 'Fabric ' + m[1] : '其他';
+  }
+
+  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+    .then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(rels){
+      if (!rels.length) throw new Error('没有 release 数据');
+
+      rels.sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
+
+      var total = 0, plat = {}, maxFile = { name:'', n:0 }, latest = rels[rels.length-1];
+
+      rels.forEach(function(r){
+        r.assets.forEach(function(a){
+          total += a.download_count;
+          var p = parsePlat(a.name);
+          plat[p] = (plat[p] || 0) + a.download_count;
+          if (a.download_count > maxFile.n) maxFile = { name: a.name, n: a.download_count };
+        });
+      });
+
+      var latestSum = latest.assets.reduce(function(s,a){ return s + a.download_count; }, 0);
+
+      document.getElementById('kTotal').textContent = fmt(total);
+      document.getElementById('kVer').textContent = rels.length;
+      document.getElementById('kLatest').innerHTML = fmt(latestSum) + '<small>' + latest.tag_name + '</small>';
+      document.getElementById('kMax').textContent = fmt(maxFile.n);
+
+      // 各版本
+      var vb = document.getElementById('verBox');
+      vb.innerHTML = '';
+      var t = el('table','tbl');
+      t.innerHTML = '<tr><th>版本</th><th>发布日期</th><th>附件</th><th style="text-align:right">下载</th></tr>';
+      rels.slice().reverse().forEach(function(r){
+        var sum = r.assets.reduce(function(s,a){ return s + a.download_count; }, 0);
+        var tr = el('tr');
+        tr.appendChild(el('td','', r.tag_name));
+        tr.appendChild(el('td','', r.created_at.slice(0,10)));
+        tr.appendChild(el('td','', r.assets.length));
+        var n = el('td','num', sum);
+        tr.appendChild(n);
+        t.appendChild(tr);
+      });
+      vb.appendChild(t);
+
+      // 平台分布
+      var pb = document.getElementById('platBox');
+      pb.innerHTML = '';
+      var keys = Object.keys(plat).sort(function(a,b){ return plat[b] - plat[a]; });
+      var max = Math.max.apply(null, keys.map(function(k){ return plat[k]; }).concat([1]));
+      keys.forEach(function(k){
+        var row = el('div','bar-row');
+        row.appendChild(el('span','lb', k));
+        var tr = el('div','tr');
+        var i = el('i');
+        i.style.width = Math.max(2, Math.round(plat[k] / max * 100)) + '%';
+        tr.appendChild(i);
+        row.appendChild(tr);
+        row.appendChild(el('span','vl', fmt(plat[k])));
+        pb.appendChild(row);
+      });
+
+      // 最新版明细
+      var db = document.getElementById('detailBox');
+      db.innerHTML = '';
+      var t2 = el('table','tbl');
+      t2.innerHTML = '<tr><th>文件</th><th style="text-align:right">下载</th></tr>';
+      latest.assets.slice().sort(function(a,b){ return b.download_count - a.download_count; })
+        .forEach(function(a){
+          var tr = el('tr');
+          tr.appendChild(el('td','', a.name));
+          tr.appendChild(el('td','num', a.download_count));
+          t2.appendChild(tr);
+        });
+      db.appendChild(t2);
+    })
+    .catch(function(e){
+      document.getElementById('verBox').innerHTML = '<p class="err">读取失败：' + e.message + '（可能是网络或 GitHub API 限流，刷新重试）</p>';
+      document.getElementById('platBox').innerHTML = '';
+      document.getElementById('detailBox').innerHTML = '';
+    });
+})();
+</script>
+</body>
+</html>
