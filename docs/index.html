@@ -238,9 +238,13 @@
     display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
     padding:16px 0 18px;
   }
-  .anvil-svg{
-    width:84px;height:66px;
-    filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));
+  .anvil-img{
+    width:92px;height:92px;padding:6px;
+    image-rendering:auto;
+    border-radius:14px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.10);
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));
   }
   .drop{
     font-size:1.2rem;font-weight:900;color:var(--accent);
@@ -470,16 +474,7 @@
     <div class="panel anvil">
       <h3>铁砧压榨</h3>
       <div class="smash">
-        <svg class="anvil-svg" viewBox="0 0 84 66" aria-label="铁砧">
-          <path d="M8 12 H74 L64 25 H24 Z" fill="#b9cde0" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M8 12 L0 18 L8 24 Z" fill="#94a9bd" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M8 13 H74 L70 16 H12 Z" fill="#e3eef8" opacity=".65"/>
-          <path d="M26 25 H62 L64 41 H24 Z" fill="#9db3c7" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M27 26 H34 L33 41 H26 Z" fill="#d3e2ef" opacity=".5"/>
-          <path d="M16 41 H58 L64 57 H10 Z" fill="#b9cde0" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M12 55 H62 L64 57 H10 Z" fill="#6c8194"/>
-          <path d="M18 42 H26 L24 55 H16 Z" fill="#dbe8f4" opacity=".45"/>
-        </svg>
+        <img class="anvil-img" src="tex/anvil.png" alt="铁砧">
         <span class="drop">↓</span>
         <img class="smash-item" src="tex/blue_small_fish.png" alt="蓝色小肥鱼">
         <span class="arrow">→</span>
