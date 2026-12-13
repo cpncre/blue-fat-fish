@@ -1,11 +1,21 @@
 package com.deepseek.fish;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,12 +27,13 @@ public class DeepSeekFishMod implements ModInitializer {
     public void onInitialize() {
         ModItems.register();
         registerKillAdvancement();
+        registerAnvilSmash();
         LOGGER.info("蓝色大肥鱼模组加载完成！");
     }
 
     /**
      * 用磐石·钢盔大肥鱼击杀生物时，手动发放成就。
-     * 这里用 minecraft:impossible 作为触发条件，避免任何击杀都能解锁。
+     * 成就的 trigger 是 minecraft:impossible，只靠这里触发。
      */
     private void registerKillAdvancement() {
         ServerLivingEntityEvents.AFTER_DEATH.register(this::onLivingDeath);
@@ -43,6 +54,49 @@ public class DeepSeekFishMod implements ModInitializer {
             .get(Identifier.fromNamespaceAndPath(MOD_ID, "very_powerful_fish"));
         if (holder != null) {
             player.getAdvancements().award(holder, "killed");
+        }
+    }
+
+    /**
+     * 铁砧落下压住地上的蓝色小肥鱼时，替换成一亿token（数量 1:1）。
+     * 每 tick 扫一次下落中的铁砧，先只读收集，再统一处理，避免遍历时改动实体列表。
+     */
+    private void registerAnvilSmash() {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            List<FallingBlockEntity> anvils = new ArrayList<>();
+            for (Entity entity : level.getAllEntities()) {
+                if (entity instanceof FallingBlockEntity falling && !falling.isRemoved()) {
+                    anvils.add(falling);
+                }
+            }
+            for (FallingBlockEntity anvil : anvils) {
+                smashNearbyFish(level, anvil);
+            }
+        });
+    }
+
+    private void smashNearbyFish(ServerLevel level, FallingBlockEntity anvil) {
+        var state = anvil.getBlockState();
+        if (!state.is(Blocks.ANVIL) && !state.is(Blocks.CHIPPED_ANVIL) && !state.is(Blocks.DAMAGED_ANVIL)) {
+            return;
+        }
+        AABB box = anvil.getBoundingBox().inflate(0.25);
+        List<ItemEntity> targets = new ArrayList<>();
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, box)) {
+            if (!item.isRemoved() && item.getItem().is(ModItems.BLUE_SMALL_FISH)) {
+                targets.add(item);
+            }
+        }
+        for (ItemEntity item : targets) {
+            int count = item.getItem().getCount();
+            double x = item.getX();
+            double y = item.getY();
+            double z = item.getZ();
+            item.discard();
+            ItemEntity token = new ItemEntity(level, x, y + 0.15, z, new ItemStack(ModItems.TOKEN, count));
+            token.setDefaultPickUpDelay();
+            level.addFreshEntity(token);
+            LOGGER.debug("铁砧砸中蓝色小肥鱼 x{} -> token x{}", count, count);
         }
     }
 }

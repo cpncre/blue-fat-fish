@@ -223,6 +223,8 @@
     width:48px;height:48px;border-radius:6px;display:flex;align-items:center;justify-content:center;
     background:rgba(0,0,0,.22);border:1px solid rgba(155,227,255,.10);
   }
+  .cnt{position:absolute;right:6px;bottom:4px;font-size:.72rem;font-weight:900;color:var(--ink)}
+  .slot-result{position:relative}
   .cell.filled{background:rgba(94,200,242,.08);border-color:rgba(155,227,255,.26)}
   .cellimg{width:34px;height:34px;image-rendering:pixelated}
   .blockimg{
@@ -309,11 +311,11 @@
     <div class="meta">
       <span>Minecraft 26.x / 1.20.1</span>
       <span>Fabric / Forge</span>
-      <span>版本 v1.3.0</span>
+      <span>版本 v1.4.0</span>
     </div>
 
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/cpncre/blue-fat-fish/releases/tag/v1.3.0" target="_blank" rel="noopener">下载模组</a>
+      <a class="btn btn-primary" href="https://github.com/cpncre/blue-fat-fish/releases/tag/v1.4.0" target="_blank" rel="noopener">下载模组</a>
       <a class="btn btn-ghost" href="https://github.com/cpncre/blue-fat-fish" target="_blank" rel="noopener">查看源码</a>
     </div>
   </div>
@@ -364,6 +366,18 @@
         <h3><span class="dot"></span>磐石·钢盔大肥鱼</h3>
         <p>鱼在上、磐石钢盔在下。一把<b>完全等同原版重锤</b>的武器，自带<b>击退 I</b>，下落砸击范围击退。血量 500 点耐久。</p>
       </div>
+      <div class="card">
+        <h3><span class="dot"></span>蓝色小肥鱼</h3>
+        <p>1 个蓝色大肥鱼可拆成 <b>4 个</b>蓝色小肥鱼。<b>小小的也很可爱qwq</b></p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>一亿token</h3>
+        <p>把蓝色小肥鱼丢在地上，让<b>铁砧落下来砸中</b>即可获得，1:1。<b>Token来！Token来！</b></p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>大白饭</h3>
+        <p>8 个 token 围着 1 个碗。回满饥饿与饱和，再附<b>饱和效果 2 分钟</b>。<b>好耶！嗷呜~</b></p>
+      </div>
     </div>
   </section>
 
@@ -373,7 +387,7 @@
     <div class="dl-panel">
       <div class="dl-info">
         <div class="label">当前选择</div>
-        <div class="fname" id="fname">blue-fat-fish-fabric-26.4-1.3.0.jar</div>
+        <div class="fname" id="fname">blue-fat-fish-fabric-26.4-1.4.0.jar</div>
       </div>
       <div class="dl-actions">
         <button class="mini" id="copyBtn" type="button">复制下载链接</button>
@@ -381,7 +395,7 @@
       </div>
     </div>
     <p style="margin-top:14px;font-size:.8rem;color:var(--muted);line-height:1.7">
-      注：Minecraft <b>1.20.1</b> 目前停留在 v1.2.4——原版 1.20.1 没有重锤，无法实现磐石系列的武器。
+      注：Minecraft <b>1.20.1</b> 目前停留在 v1.4.0——原版 1.20.1 没有重锤，无法实现磐石系列的武器。
     </p>
   </section>
 
@@ -506,6 +520,43 @@
           蓝色大肥鱼在上、磐石·钢盔在下。成品自带击退 I，功能等同原版重锤。
         </p>
       </div>
+
+      <div class="panel">
+        <h3>蓝色小肥鱼</h3>
+        <div class="craft">
+          <div class="craftgrid" style="grid-template-columns:repeat(1,64px)">
+            <div class="cell filled"><img class="cellimg" src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+          </div>
+          <span class="arrow">→</span>
+          <div class="slot slot-result"><img src="tex/blue_small_fish.png" alt="蓝色小肥鱼"><span class="cnt">×4</span></div>
+        </div>
+        <p style="margin-top:18px;font-size:.82rem;color:var(--muted);line-height:1.7">
+          1 个蓝色大肥鱼拆成 4 个蓝色小肥鱼，无序合成。
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>大白饭</h3>
+        <div class="craft">
+          <div class="craftgrid">
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/bowl.png" alt="碗"></div>
+            <div class="cell filled"><img class="cellimg" src="tex/token.png" alt="token"></div>
+          </div>
+          <span class="arrow">→</span>
+          <div class="slot slot-result"><img src="tex/rice.png" alt="大白饭"></div>
+        </div>
+        <p style="margin-top:18px;font-size:.82rem;color:var(--muted);line-height:1.7">
+          8 个一亿token + 1 个碗（碗在底行中间）。回满饥饿与饱和，另附饱和效果 2 分钟。
+        </p>
+      </div>
+    </div>
   </section>
 
 
@@ -552,22 +603,22 @@
     <a href="https://github.com/cpncre/blue-fat-fish/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>
   </div>
   <div class="foot-mail">联系作者：<a href="mailto:cpncre@163.com">cpncre@163.com</a></div>
-  <div style="margin-top:16px">蓝色大肥鱼 · v1.3.0 · 由 DeepSeek-V4.1-Flash 制作</div>
+  <div style="margin-top:16px">蓝色大肥鱼 · v1.4.0 · 由 DeepSeek-V4.1-Flash 制作</div>
 </footer>
 
 <script>
 (function(){
   var versions = [
-    { mc:'26.4',   loader:'Fabric', file:'blue-fat-fish-fabric-26.4-1.3.0.jar' },
-    { mc:'26.3',   loader:'Fabric', file:'blue-fat-fish-fabric-26.3-1.3.0.jar' },
-    { mc:'26.2',   loader:'Fabric', file:'blue-fat-fish-fabric-26.2-1.3.0.jar' },
-    { mc:'26.1.2', loader:'Fabric', file:'blue-fat-fish-fabric-26.1.2-1.3.0.jar' },
-    { mc:'26.1.1', loader:'Fabric', file:'blue-fat-fish-fabric-26.1.1-1.3.0.jar' },
-    { mc:'26.1',   loader:'Fabric', file:'blue-fat-fish-fabric-26.1-1.3.0.jar' },
-    { mc:'26.2',   loader:'Forge',  file:'blue-fat-fish-forge-26.2-1.3.0.jar' },
-    { mc:'1.20.1', loader:'Forge',  file:'blue-fat-fish-forge-1.20.1-1.2.4.jar' }
+    { mc:'26.4',   loader:'Fabric', file:'blue-fat-fish-fabric-26.4-1.4.0.jar' },
+    { mc:'26.3',   loader:'Fabric', file:'blue-fat-fish-fabric-26.3-1.4.0.jar' },
+    { mc:'26.2',   loader:'Fabric', file:'blue-fat-fish-fabric-26.2-1.4.0.jar' },
+    { mc:'26.1.2', loader:'Fabric', file:'blue-fat-fish-fabric-26.1.2-1.4.0.jar' },
+    { mc:'26.1.1', loader:'Fabric', file:'blue-fat-fish-fabric-26.1.1-1.4.0.jar' },
+    { mc:'26.1',   loader:'Fabric', file:'blue-fat-fish-fabric-26.1-1.4.0.jar' },
+    { mc:'26.2',   loader:'Forge',  file:'blue-fat-fish-forge-26.2-1.4.0.jar' },
+    { mc:'1.20.1', loader:'Forge',  file:'blue-fat-fish-forge-1.20.1-1.4.0.jar' }
   ];
-  var BASE = 'https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/';
+  var BASE = 'https://github.com/cpncre/blue-fat-fish/releases/download/v1.4.0/';
 
   var chips = document.getElementById('chips');
   var fname = document.getElementById('fname');

@@ -14,5 +14,11 @@
   "advancement.deepseekfish.powerful_fish": "这大肥鱼有力气",
   "advancement.deepseekfish.powerful_fish.description": "吃掉一份钢盔大肥鱼，获得力量与抗性",
   "advancement.deepseekfish.very_powerful_fish": "这大肥鱼也太有力气了！",
-  "advancement.deepseekfish.very_powerful_fish.description": "用磐石·钢盔大肥鱼击杀一个生物"
+  "advancement.deepseekfish.very_powerful_fish.description": "用磐石·钢盔大肥鱼击杀一个生物",
+  "item.deepseekfish.blue_small_fish": "蓝色小肥鱼",
+  "item.deepseekfish.blue_small_fish.tooltip": "小小的也很可爱qwq",
+  "item.deepseekfish.token": "一亿token",
+  "item.deepseekfish.token.tooltip": "Token来！Token来！",
+  "item.deepseekfish.rice": "大白饭",
+  "item.deepseekfish.rice.tooltip": "好耶(星星眼)！是大白饭！嗷呜~"
 }

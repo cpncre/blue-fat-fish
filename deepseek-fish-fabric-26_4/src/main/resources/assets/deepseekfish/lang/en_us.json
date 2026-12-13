@@ -14,5 +14,11 @@
   "advancement.deepseekfish.powerful_fish": "This Fish Has Muscle",
   "advancement.deepseekfish.powerful_fish.description": "Eat a Steel Helmet Blue Fat Fish",
   "advancement.deepseekfish.very_powerful_fish": "This Fish Is Ridiculously Strong!",
-  "advancement.deepseekfish.very_powerful_fish.description": "Kill a mob with the Bedrock Steel Helmet Blue Fat Fish"
+  "advancement.deepseekfish.very_powerful_fish.description": "Kill a mob with the Bedrock Steel Helmet Blue Fat Fish",
+  "item.deepseekfish.blue_small_fish": "Small Blue Fat Fish",
+  "item.deepseekfish.blue_small_fish.tooltip": "Small but cute qwq",
+  "item.deepseekfish.token": "100M Token",
+  "item.deepseekfish.token.tooltip": "Token, come! Token, come!",
+  "item.deepseekfish.rice": "Bowl of Rice",
+  "item.deepseekfish.rice.tooltip": "Yay! It's rice! Nom~"
 }

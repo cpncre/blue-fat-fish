@@ -4,5 +4,21 @@
   "advancement.deepseekfish.blue_fat_fish": "Blue Fat Fish's Blessing",
   "advancement.deepseekfish.blue_fat_fish.description": "Eat the Blue Fat Fish to receive its blessing",
   "item.deepseekfish.steel_helmet": "Steel Helmet",
-  "item.deepseekfish.steel_helmet_fish": "Blue Fat Fish in a Steel Helmet"
+  "item.deepseekfish.steel_helmet_fish": "Blue Fat Fish in a Steel Helmet",
+  "item.deepseekfish.steel_helmet_fish.tooltip": "This fish got stronger QWQ",
+  "item.deepseekfish.bedrock_steel_helmet": "Bedrock Steel Helmet",
+  "item.deepseekfish.bedrock_steel_helmet.tooltip": "Oh whale awa",
+  "item.deepseekfish.bedrock_steel_helmet_fish": "Bedrock Steel Helmet Blue Fat Fish",
+  "item.deepseekfish.bedrock_steel_helmet_fish.tooltip": "Oh whale~~~ even a tiny fish is no eel~!",
+  "itemGroup.deepseekfish.fish": "Blue Fat Fish",
+  "advancement.deepseekfish.powerful_fish": "This Fish Has Muscle",
+  "advancement.deepseekfish.powerful_fish.description": "Eat a Steel Helmet Blue Fat Fish",
+  "advancement.deepseekfish.very_powerful_fish": "This Fish Is Ridiculously Strong!",
+  "advancement.deepseekfish.very_powerful_fish.description": "Kill a mob with the Bedrock Steel Helmet Blue Fat Fish",
+  "item.deepseekfish.blue_small_fish": "Small Blue Fat Fish",
+  "item.deepseekfish.blue_small_fish.tooltip": "Small but cute qwq",
+  "item.deepseekfish.token": "100M Token",
+  "item.deepseekfish.token.tooltip": "Token, come! Token, come!",
+  "item.deepseekfish.rice": "Bowl of Rice",
+  "item.deepseekfish.rice.tooltip": "Yay! It's rice! Nom~"
 }

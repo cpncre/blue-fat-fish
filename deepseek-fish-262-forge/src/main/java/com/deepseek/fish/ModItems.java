@@ -75,6 +75,36 @@ public final class ModItems {
             .rarity(Rarity.EPIC)
             .component(DataComponents.TOOL, MaceItem.createToolProperties())));
 
+    /** 蓝色小肥鱼：铁砧砸下去会变成 token。 */
+    public static final RegistryObject<Item> BLUE_SMALL_FISH = ITEMS.register("blue_small_fish",
+        () -> new TooltipItem(new Item.Properties()
+            .setId(ITEMS.key("blue_small_fish"))
+            .stacksTo(64)));
+
+    /** 一亿token：由铁砧砸蓝色小肥鱼获得。 */
+    public static final RegistryObject<Item> TOKEN = ITEMS.register("token",
+        () -> new TooltipItem(new Item.Properties()
+            .setId(ITEMS.key("token"))
+            .stacksTo(64)));
+
+    /** 大白饭：回满饥饿与饱和，另附饱和效果 2 分钟。 */
+    public static final FoodProperties RICE_FOOD = new FoodProperties.Builder()
+        .nutrition(20)
+        .saturationModifier(20.0F)
+        .alwaysEdible()
+        .build();
+
+    public static final Consumable RICE_CONSUMABLE = Consumable.builder()
+        .onConsume(new ApplyStatusEffectsConsumeEffect(
+            new MobEffectInstance(MobEffects.SATURATION, 2400, 0), 1.0F))
+        .build();
+
+    public static final RegistryObject<Item> RICE = ITEMS.register("rice",
+        () -> new TooltipItem(new Item.Properties()
+            .setId(ITEMS.key("rice"))
+            .food(RICE_FOOD, RICE_CONSUMABLE)
+            .stacksTo(64)));
+
     /** 本模组专属创造模式栏位。 */
     public static final RegistryObject<CreativeModeTab> FISH_TAB = TABS.register("fish",
         () -> CreativeModeTab.builder()
@@ -86,6 +116,9 @@ public final class ModItems {
                 output.accept(STEEL_HELMET_FISH.get());
                 output.accept(BEDROCK_STEEL_HELMET.get());
                 output.accept(BEDROCK_STEEL_HELMET_FISH.get());
+                output.accept(BLUE_SMALL_FISH.get());
+                output.accept(TOKEN.get());
+                output.accept(RICE.get());
             })
             .build());
 

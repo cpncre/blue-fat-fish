@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TBT"
+  ],
+  "key": {
+    "T": "deepseekfish:token",
+    "B": "minecraft:bowl"
+  },
+  "result": {
+    "id": "deepseekfish:rice",
+    "count": 1
+  }
+}

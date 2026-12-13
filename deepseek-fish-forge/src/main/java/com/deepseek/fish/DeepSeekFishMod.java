@@ -1,6 +1,17 @@
 package com.deepseek.fish;
 
 import com.mojang.logging.LogUtils;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -14,6 +25,50 @@ public class DeepSeekFishMod {
     public DeepSeekFishMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
         ModItems.register(modEventBus);
+        MinecraftForge.EVENT_BUS.addListener(this::onLevelTick);
         LOGGER.info("蓝色大肥鱼模组加载完成！");
+    }
+
+    /** 铁砧落下压住地上的蓝色小肥鱼时，替换成一亿token（数量 1:1）。 */
+    private void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.level instanceof ServerLevel level)) {
+            return;
+        }
+        List<FallingBlockEntity> anvils = new ArrayList<>();
+        for (Entity entity : level.getAllEntities()) {
+            if (entity instanceof FallingBlockEntity falling && !falling.isRemoved()) {
+                anvils.add(falling);
+            }
+        }
+        for (FallingBlockEntity anvil : anvils) {
+            smashNearbyFish(level, anvil);
+        }
+    }
+
+    private void smashNearbyFish(ServerLevel level, FallingBlockEntity anvil) {
+        var state = anvil.getBlockState();
+        if (!state.is(Blocks.ANVIL) && !state.is(Blocks.CHIPPED_ANVIL) && !state.is(Blocks.DAMAGED_ANVIL)) {
+            return;
+        }
+        AABB box = anvil.getBoundingBox().inflate(0.25);
+        List<ItemEntity> targets = new ArrayList<>();
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, box)) {
+            if (!item.isRemoved() && item.getItem().is(ModItems.BLUE_SMALL_FISH.get())) {
+                targets.add(item);
+            }
+        }
+        for (ItemEntity item : targets) {
+            int count = item.getItem().getCount();
+            double x = item.getX();
+            double y = item.getY();
+            double z = item.getZ();
+            item.discard();
+            ItemEntity token = new ItemEntity(level, x, y + 0.15, z, new ItemStack(ModItems.TOKEN.get(), count));
+            token.setDefaultPickUpDelay();
+            level.addFreshEntity(token);
+        }
     }
 }

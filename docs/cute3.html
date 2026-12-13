@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝色大肥鱼 · Minecraft 模组</title>
+<meta name="description" content="蓝色大肥鱼 Minecraft 模组：回满饥饿与饱和度，获得生命恢复 I。支持 Fabric 26.x、Forge 26.2 与 Forge 1.20.1。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="蓝色大肥鱼">
+<meta property="og:title" content="蓝色大肥鱼 · Minecraft 模组">
+<meta property="og:description" content="吃下蓝色大肥鱼，回满饥饿与饱和度，并获得生命恢复 I 持续 2 分钟。支持 Fabric 26.x、Forge 26.2 与 Forge 1.20.1。">
+<meta property="og:url" content="https://bluefish.twtss.top/">
+<meta property="og:image" content="https://bluefish.twtss.top/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="蓝色大肥鱼模组角色图">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓝色大肥鱼 · Minecraft 模组">
+<meta name="twitter:description" content="吃下蓝色大肥鱼，回满饥饿与饱和度，并获得生命恢复 I 持续 2 分钟。">
+<meta name="twitter:image" content="https://bluefish.twtss.top/og.jpg">
+<link rel="icon" type="image/png" sizes="128x128" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  :root{
+    --ink:#1c1c1c;
+    --paper:#fffdf6;
+    --yellow:#ffe066;
+    --cyan:#7ee8fa;
+    --pink:#ff9ecd;
+    --lime:#c8f79a;
+    --purple:#cdbaff;
+    --soft:#6d6a62;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block}
+  .px{image-rendering:pixelated}
+
+  /* ========= 外壳：左侧栏 + 主内容 ========= */
+  .shell{display:grid;grid-template-columns:182px 1fr;min-height:100vh}
+  @media(max-width:900px){.shell{grid-template-columns:1fr}}
+
+  /* 侧栏 */
+  .rail{
+    position:sticky;top:0;height:100vh;
+    border-right:3px solid var(--ink);
+    background:var(--paper);
+    padding:26px 18px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .rail .brand{
+    font-size:.72rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--soft);margin-bottom:14px;
+  }
+  .rail a{
+    display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink);
+    font-weight:900;font-size:.9rem;padding:9px 10px;border:3px solid transparent;
+    transition:background .14s,border-color .14s,transform .14s;
+  }
+  .rail a b{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;color:var(--soft);font-weight:700}
+  .rail a:hover{background:var(--yellow);border-color:var(--ink);transform:translateX(2px)}
+  .rail a.on{background:var(--cyan);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  .rail .foot{margin-top:auto;font-size:.68rem;color:var(--soft);line-height:1.7;font-weight:700}
+  @media(max-width:900px){
+    .rail{
+      position:sticky;top:0;z-index:20;height:auto;flex-direction:row;
+      border-right:none;border-bottom:3px solid var(--ink);
+      overflow-x:auto;gap:4px;padding:10px 12px;align-items:center;
+    }
+    .rail .brand,.rail .foot{display:none}
+    .rail a{font-size:.82rem;padding:7px 9px;white-space:nowrap}
+  }
+
+  .main{min-width:0}
+
+  /* ========= 通用区块 ========= */
+  .band{border-bottom:3px solid var(--ink);padding:0}
+  .band-in{padding:44px 34px}
+  @media(max-width:900px){.band-in{padding:30px 18px}}
+
+  .sec-title{
+    display:flex;align-items:flex-end;gap:14px;margin-bottom:26px;flex-wrap:wrap;
+  }
+  .sec-title .no{
+    font-family:ui-monospace,Consolas,monospace;font-size:2.1rem;font-weight:900;
+    line-height:.85;letter-spacing:-.04em;
+  }
+  .sec-title h2{font-size:1.5rem;font-weight:900;letter-spacing:-.01em}
+  .sec-title .tagline{
+    font-size:.74rem;font-weight:800;color:var(--soft);
+    padding:3px 9px;border:3px solid var(--ink);background:var(--paper);
+    transform:translateY(-4px);
+  }
+
+  /* ========= Hero ========= */
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;border-bottom:3px solid var(--ink)}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .hero-l{padding:52px 34px 44px;border-right:3px solid var(--ink);background:var(--yellow)}
+  .hero-r{
+    background:var(--pink);display:grid;place-items:center;padding:34px;position:relative;
+  }
+  .hero-r::before{
+    content:"SPECIES";position:absolute;top:14px;left:16px;
+    font-family:ui-monospace,Consolas,monospace;font-size:.62rem;letter-spacing:.24em;
+    font-weight:800;opacity:.55;
+  }
+  .hero-r::after{
+    content:"No.001";position:absolute;bottom:14px;right:16px;
+    font-family:ui-monospace,Consolas,monospace;font-size:.62rem;letter-spacing:.18em;
+    font-weight:800;opacity:.55;
+  }
+  .fishbox{
+    border:3px solid var(--ink);background:var(--paper);
+    box-shadow:10px 10px 0 var(--ink);
+    padding:22px;display:grid;place-items:center;
+    animation:hover 4.6s ease-in-out infinite;
+  }
+  @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .fishbox img{width:172px;height:172px}
+  @media(max-width:760px){.fishbox img{width:140px;height:140px}}
+
+  .kicker{
+    display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.7rem;
+    font-weight:800;letter-spacing:.2em;border:3px solid var(--ink);background:var(--paper);
+    padding:4px 9px;margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(2.5rem,6.4vw,4.1rem);font-weight:900;line-height:.98;letter-spacing:-.03em;
+  }
+  h1 em{
+    font-style:normal;display:inline-block;
+    background:var(--paper);border:3px solid var(--ink);padding:0 10px;
+    box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.2deg);
+  }
+  .lead{
+    margin-top:20px;max-width:34ch;font-size:.92rem;line-height:1.85;font-weight:600;color:#3d3a33;
+  }
+  .lead b{background:var(--paper);border-bottom:3px solid var(--ink);padding:0 2px}
+
+  .quote{
+    margin-top:22px;display:inline-block;padding:11px 16px;
+    border:3px solid var(--ink);background:var(--paper);
+    font-weight:900;font-size:.94rem;box-shadow:5px 5px 0 var(--ink);
+    transform:rotate(-.8deg);
+  }
+
+  .btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .b{
+    display:inline-flex;align-items:center;padding:13px 22px;text-decoration:none;
+    font-weight:900;font-size:.9rem;color:var(--ink);
+    border:3px solid var(--ink);background:var(--paper);
+    box-shadow:6px 6px 0 var(--ink);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .b:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+  .b.fill{background:var(--cyan)}
+
+  .facts{margin-top:28px;display:flex;gap:0;flex-wrap:wrap;border:3px solid var(--ink);background:var(--paper)}
+  .fact{flex:1;min-width:104px;padding:10px 12px;border-right:3px solid var(--ink)}
+  .fact:last-child{border-right:none}
+  .fact dt{font-family:ui-monospace,Consolas,monospace;font-size:.6rem;letter-spacing:.16em;font-weight:800;color:var(--soft);margin-bottom:3px}
+  .fact dd{font-size:.86rem;font-weight:900}
+
+  /* ========= 图鉴：横向滚动带 ========= */
+  .album{background:var(--paper)}
+  .strip{
+    display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;
+    scroll-snap-type:x mandatory;
+  }
+  .strip::-webkit-scrollbar{height:10px}
+  .strip::-webkit-scrollbar-thumb{background:var(--ink)}
+  .strip::-webkit-scrollbar-track{background:#eee9dd}
+  .spec{
+    flex:0 0 228px;scroll-snap-align:start;
+    border:3px solid var(--ink);background:var(--paper);
+    box-shadow:7px 7px 0 var(--ink);
+    transition:transform .16s, box-shadow .16s;
+  }
+  .spec:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+  .spec .top{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:7px 10px;border-bottom:3px solid var(--ink);
+    font-family:ui-monospace,Consolas,monospace;font-size:.6rem;font-weight:800;letter-spacing:.12em;
+  }
+  .spec .top span:last-child{opacity:.55}
+  .spec .pic{
+    height:118px;display:grid;place-items:center;border-bottom:3px solid var(--ink);
+  }
+  .spec .pic img{width:66px;height:66px}
+  .spec .txt{padding:13px 12px 15px}
+  .spec h3{font-size:.94rem;font-weight:900;margin-bottom:6px;line-height:1.25}
+  .spec p{font-size:.76rem;line-height:1.68;font-weight:600;color:#4a4740}
+  .spec p b{background:var(--lime);padding:0 2px}
+  .spec.s1 .pic{background:var(--cyan)}
+  .spec.s2 .pic{background:var(--yellow)}
+  .spec.s3 .pic{background:var(--pink)}
+  .spec.s4 .pic{background:var(--purple)}
+  .spec.s5 .pic{background:var(--lime)}
+  .scroll-hint{
+    margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:.66rem;
+    color:var(--soft);font-weight:800;letter-spacing:.1em;
+  }
+
+  /* ========= 配方 ========= */
+  .recipe-band{background:var(--cyan)}
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.rgrid{grid-template-columns:1fr}}
+  .rc{
+    border:3px solid var(--ink);background:var(--paper);padding:16px;
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .rc .rh{
+    display:flex;align-items:center;gap:8px;margin-bottom:13px;
+    font-size:.86rem;font-weight:900;
+  }
+  .rc .rh i{
+    font-family:ui-monospace,Consolas,monospace;font-style:normal;
+    width:20px;height:20px;display:grid;place-items:center;font-size:.68rem;
+    border:3px solid var(--ink);background:var(--yellow);
+  }
+  .flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .g9{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+  .g9 .c{width:44px;height:44px;border:3px solid var(--ink);background:#fff;display:grid;place-items:center}
+  .g9 .c.off{background:#f0ebdf;border-color:#c9c2b2}
+  .g9 .c img{width:28px;height:28px}
+  .g9.c1{grid-template-columns:repeat(1,52px)}
+  .g9.c1 .c{width:52px;height:52px}
+  .g9.c1 .c img{width:32px;height:32px}
+  .out{
+    width:62px;height:62px;border:3px solid var(--ink);background:var(--lime);
+    display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);
+  }
+  .out img{width:40px;height:40px}
+  .arr{font-weight:900;font-size:1.1rem}
+  .rc .foot{margin-top:11px;font-size:.72rem;font-weight:700;color:#5b584f;line-height:1.65}
+
+  /* ========= 下载：表格 ========= */
+  .dl-band{background:var(--pink)}
+  .thead{
+    display:grid;grid-template-columns:88px 96px 1fr 92px;
+    border:3px solid var(--ink);background:var(--paper);
+    font-family:ui-monospace,Consolas,monospace;font-size:.62rem;
+    font-weight:800;letter-spacing:.14em;
+  }
+  .thead>div,.trow>div{padding:9px 12px}
+  .thead>div+div{border-left:3px solid var(--ink)}
+  .trow{
+    display:grid;grid-template-columns:88px 96px 1fr 92px;
+    border:3px solid var(--ink);border-top:none;background:var(--paper);
+    align-items:center;
+  }
+  .trow>div+div{border-left:3px solid var(--ink)}
+  .trow .mc{font-family:ui-monospace,Consolas,monospace;font-weight:900;font-size:.86rem}
+  .trow .ld{font-weight:900;font-size:.8rem}
+  .trow .fn{
+    font-family:ui-monospace,Consolas,monospace;font-size:.74rem;font-weight:700;
+    color:#4a4740;word-break:break-all;
+  }
+  .trow .go{display:flex;align-items:center;justify-content:center;border-left:3px solid var(--ink)}
+  .trow a.dl{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    font-weight:900;font-size:.76rem;color:var(--ink);
+    border:3px solid var(--ink);background:var(--lime);padding:6px 4px;
+    box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s;
+  }
+  .trow a.dl:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .trow.old{background:#fbf4e6}
+  .trow.old .go a.dl{background:var(--yellow)}
+  @media(max-width:760px){
+    .thead{display:none}
+    .trow{
+      grid-template-columns:1fr auto;grid-auto-rows:auto;border-top:3px solid var(--ink);
+    }
+    .trow>div{border-left:none!important}
+    .trow .mc{grid-column:1;font-size:.78rem;padding-bottom:0}
+    .trow .ld{grid-column:1;font-size:.74rem;padding-top:0;padding-bottom:6px}
+    .trow .fn{grid-column:1;font-size:.7rem;padding-top:0}
+    .trow .go{grid-column:2;grid-row:1/4;border-left:3px solid var(--ink)!important;padding:8px}
+    .trow a.dl{width:auto;padding:8px 12px}
+  }
+  .dl-note{
+    margin-top:13px;font-size:.76rem;font-weight:700;line-height:1.7;
+    background:var(--paper);border:3px solid var(--ink);padding:10px 13px;
+  }
+
+  /* ========= 安装 ========= */
+  .ins-band{background:var(--lime)}
+  .steps{display:grid;gap:0;border:3px solid var(--ink);background:var(--paper)}
+  .st{
+    display:grid;grid-template-columns:74px 1fr;align-items:stretch;
+  }
+  .st+.st{border-top:3px solid var(--ink)}
+  .st .big{
+    border-right:3px solid var(--ink);display:grid;place-items:center;
+    font-family:ui-monospace,Consolas,monospace;font-size:1.7rem;font-weight:900;
+  }
+  .st:nth-child(1) .big{background:var(--cyan)}
+  .st:nth-child(2) .big{background:var(--yellow)}
+  .st:nth-child(3) .big{background:var(--pink)}
+  .st .body{padding:14px 16px}
+  .st h4{font-size:.9rem;font-weight:900;margin-bottom:4px}
+  .st p{font-size:.79rem;font-weight:600;color:#4a4740;line-height:1.72}
+  code{
+    font-family:ui-monospace,Consolas,monospace;font-size:.82em;font-weight:800;
+    background:var(--purple);padding:1px 5px;border:2px solid var(--ink);
+  }
+  .alert{
+    margin-top:13px;border:3px solid var(--ink);background:var(--yellow);
+    padding:11px 14px;font-size:.78rem;font-weight:800;line-height:1.7;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+
+  /* ========= 页脚 ========= */
+  .foot-band{background:var(--ink);color:var(--paper);padding:30px 34px}
+  @media(max-width:900px){.foot-band{padding:24px 18px}}
+  .foot-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end}
+  .foot-band .sig{font-size:.94rem;font-weight:900;font-style:italic;max-width:36ch;line-height:1.7}
+  .foot-band .links{display:flex;gap:10px;flex-wrap:wrap}
+  .foot-band a{
+    color:var(--paper);text-decoration:none;font-weight:800;font-size:.78rem;
+    border:3px solid var(--paper);padding:6px 11px;transition:background .14s,color .14s;
+  }
+  .foot-band a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+  .copy{margin-top:16px;font-family:ui-monospace,Consolas,monospace;font-size:.66rem;letter-spacing:.1em;opacity:.6}
+
+  @media(max-width:760px){
+    .hero-l{border-right:none;border-bottom:3px solid var(--ink)}
+    .facts{display:grid;grid-template-columns:1fr 1fr}
+    .fact{border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);min-width:0}
+    .fact:nth-child(2n){border-right:none}
+    .fact:nth-child(n+3){border-bottom:none}
+  }
+  /* 进场 */
+  .up{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .up.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- 侧栏 -->
+  <aside class="rail">
+    <div class="brand">Blue Fat Fish</div>
+    <a href="#album" class="on"><b>01</b>图鉴</a>
+    <a href="#recipe"><b>02</b>配方</a>
+    <a href="#download"><b>03</b>下载</a>
+    <a href="#install"><b>04</b>安装</a>
+    <div class="foot">v1.3.0<br>26.x / 1.20.1</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-l">
+        <span class="kicker">MINECRAFT MOD</span>
+        <h1>蓝色<br><em>大肥鱼</em></h1>
+        <p class="lead">一条被吃掉的鱼。回满 <b>20 点饥饿</b>与 <b>20 点饱和度</b>，再送你 <b>生命恢复 I</b> 两分钟。饥饿值满了也能吃，随时补一口。</p>
+        <div class="quote">呜，布要吃我啊</div>
+        <div class="btns">
+          <a class="b fill" href="https://github.com/cpncre/blue-fat-fish/releases/tag/v1.3.0" target="_blank" rel="noopener">下载最新版</a>
+          <a class="b" href="https://github.com/cpncre/blue-fat-fish" target="_blank" rel="noopener">源码</a>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>VERSION</dt><dd>v1.3.0</dd></div>
+          <div class="fact"><dt>LOADERS</dt><dd>Fabric / Forge</dd></div>
+          <div class="fact"><dt>ITEMS</dt><dd>5 种</dd></div>
+          <div class="fact"><dt>JAVA</dt><dd>25 / 17</dd></div>
+        </dl>
+      </div>
+      <div class="hero-r">
+        <div class="fishbox"><img class="px" src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+      </div>
+    </section>
+
+    <!-- 图鉴 -->
+    <section class="band album" id="album">
+      <div class="band-in">
+        <div class="sec-title"><span class="no">01</span><h2>物品图鉴</h2><span class="tagline">5 SPECIES</span></div>
+        <div class="strip">
+
+          <article class="spec s1">
+            <div class="top"><span>No.001</span><span>FOOD</span></div>
+            <div class="pic"><img class="px" src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+            <div class="txt">
+              <h3>蓝色大肥鱼</h3>
+              <p>回满 <b>20+20</b> 饥饿与饱和，<b>生命恢复 I</b> 两分钟。随时可食，堆叠 64，钓鱼 <b>40%</b> 产出。</p>
+            </div>
+          </article>
+
+          <article class="spec s2">
+            <div class="top"><span>No.002</span><span>MATERIAL</span></div>
+            <div class="pic"><img class="px" src="tex/steel_helmet.png" alt="钢盔"></div>
+            <div class="txt">
+              <h3>钢盔</h3>
+              <p>三块铁锭扣成 <b>倒 V 形</b>。不提供护甲，是料理下一位的关键材料。</p>
+            </div>
+          </article>
+
+          <article class="spec s3">
+            <div class="top"><span>No.003</span><span>FOOD</span></div>
+            <div class="pic"><img class="px" src="tex/steel_helmet_fish.png" alt="钢盔大肥鱼"></div>
+            <div class="txt">
+              <h3>钢盔大肥鱼</h3>
+              <p>钢盔扣在鱼头上。<b>力量 I</b> + <b>抗性 I</b> 各两分钟。本鱼变强了QWQ</p>
+            </div>
+          </article>
+
+          <article class="spec s4">
+            <div class="top"><span>No.004</span><span>MATERIAL</span></div>
+            <div class="pic"><img class="px" src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
+            <div class="txt">
+              <h3>磐石·钢盔</h3>
+              <p>铁块钻石环绕、黑曜石铺底、金块托边。<b>哦鲸鲸awa</b></p>
+            </div>
+          </article>
+
+          <article class="spec s5">
+            <div class="top"><span>No.005</span><span>WEAPON</span></div>
+            <div class="pic"><img class="px" src="tex/bedrock_steel_helmet_fish.png" alt="磐石·钢盔大肥鱼"></div>
+            <div class="txt">
+              <h3>磐石·钢盔大肥鱼</h3>
+              <p>等同原版<b>重锤</b>，自带 <b>击退 I</b>。哦鲸鲸~~~我小小肥鱼也绝非鳝类~！</p>
+            </div>
+          </article>
+
+        </div>
+        <p class="scroll-hint">← 横向滑动查看全部 5 种 →</p>
+      </div>
+    </section>
+
+    <!-- 配方 -->
+    <section class="band recipe-band" id="recipe">
+      <div class="band-in">
+        <div class="sec-title"><span class="no">02</span><h2>合成配方</h2><span class="tagline">4 RECIPES</span></div>
+        <div class="rgrid">
+
+          <div class="rc">
+            <div class="rh"><i>1</i>钢盔</div>
+            <div class="flow">
+              <div class="g9">
+                <div class="c off"></div>
+                <div class="c"><img class="px" src="tex/wiki_iron_ingot.png" alt="铁锭"></div>
+                <div class="c off"></div>
+                <div class="c"><img class="px" src="tex/wiki_iron_ingot.png" alt="铁锭"></div>
+                <div class="c off"></div>
+                <div class="c"><img class="px" src="tex/wiki_iron_ingot.png" alt="铁锭"></div>
+              </div>
+              <span class="arr">→</span>
+              <div class="out"><img class="px" src="tex/steel_helmet.png" alt="钢盔"></div>
+            </div>
+            <p class="foot">倒 V：上中 + 左下 + 右下。避开原版水桶的 V 形，防止配方打架。</p>
+          </div>
+
+          <div class="rc">
+            <div class="rh"><i>2</i>钢盔大肥鱼</div>
+            <div class="flow">
+              <div class="g9 c1">
+                <div class="c"><img class="px" src="tex/steel_helmet.png" alt="钢盔"></div>
+                <div class="c"><img class="px" src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+              </div>
+              <span class="arr">→</span>
+              <div class="out"><img class="px" src="tex/steel_helmet_fish.png" alt="钢盔大肥鱼"></div>
+            </div>
+            <p class="foot">钢盔在上、蓝色大肥鱼在下，纵向两格。</p>
+          </div>
+
+          <div class="rc">
+            <div class="rh"><i>3</i>磐石·钢盔</div>
+            <div class="flow">
+              <div class="g9">
+                <div class="c"><img class="px" src="tex/wiki_iron_block.png" alt="铁块"></div>
+                <div class="c"><img class="px" src="tex/wiki_diamond.png" alt="钻石"></div>
+                <div class="c"><img class="px" src="tex/wiki_iron_block.png" alt="铁块"></div>
+                <div class="c"><img class="px" src="tex/wiki_obsidian.png" alt="黑曜石"></div>
+                <div class="c"><img class="px" src="tex/wiki_diamond_block.png" alt="钻石块"></div>
+                <div class="c"><img class="px" src="tex/wiki_obsidian.png" alt="黑曜石"></div>
+                <div class="c"><img class="px" src="tex/wiki_gold_block.png" alt="金块"></div>
+                <div class="c"><img class="px" src="tex/steel_helmet.png" alt="钢盔"></div>
+                <div class="c"><img class="px" src="tex/wiki_gold_block.png" alt="金块"></div>
+              </div>
+              <span class="arr">→</span>
+              <div class="out"><img class="px" src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
+            </div>
+            <p class="foot">铁块 / 钻石 / 铁块 · 黑曜石 / 钻石块 / 黑曜石 · 金块 / 钢盔 / 金块</p>
+          </div>
+
+          <div class="rc">
+            <div class="rh"><i>4</i>磐石·钢盔大肥鱼</div>
+            <div class="flow">
+              <div class="g9 c1">
+                <div class="c"><img class="px" src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+                <div class="c"><img class="px" src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
+              </div>
+              <span class="arr">→</span>
+              <div class="out"><img class="px" src="tex/bedrock_steel_helmet_fish.png" alt="磐石·钢盔大肥鱼"></div>
+            </div>
+            <p class="foot">蓝色大肥鱼在上、磐石·钢盔在下。成品自带击退 I。</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载 -->
+    <section class="band dl-band" id="download">
+      <div class="band-in">
+        <div class="sec-title"><span class="no">03</span><h2>下载</h2><span class="tagline">7+1 BUILDS</span></div>
+
+        <div class="thead">
+          <div>MC</div><div>LOADER</div><div>FILE</div><div>GET</div>
+        </div>
+
+        <div class="trow">
+          <div class="mc">26.4</div><div class="ld">Fabric</div>
+          <div class="fn">blue-fat-fish-fabric-26.4-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-fabric-26.4-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow">
+          <div class="mc">26.3</div><div class="ld">Fabric</div>
+          <div class="fn">blue-fat-fish-fabric-26.3-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-fabric-26.3-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow">
+          <div class="mc">26.2</div><div class="ld">Fabric</div>
+          <div class="fn">blue-fat-fish-fabric-26.2-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-fabric-26.2-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow">
+          <div class="mc">26.1.2</div><div class="ld">Fabric</div>
+          <div class="fn">blue-fat-fish-fabric-26.1.2-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-fabric-26.1.2-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow">
+          <div class="mc">26.1.1</div><div class="ld">Fabric</div>
+          <div class="fn">blue-fat-fish-fabric-26.1.1-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-fabric-26.1.1-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow">
+          <div class="mc">26.1</div><div class="ld">Fabric</div>
+          <div class="fn">blue-fat-fish-fabric-26.1-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-fabric-26.1-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow">
+          <div class="mc">26.2</div><div class="ld">Forge</div>
+          <div class="fn">blue-fat-fish-forge-26.2-1.3.0.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.3.0/blue-fat-fish-forge-26.2-1.3.0.jar">下载</a></div>
+        </div>
+        <div class="trow old">
+          <div class="mc">1.20.1</div><div class="ld">Forge</div>
+          <div class="fn">blue-fat-fish-forge-1.20.1-1.2.4.jar</div>
+          <div class="go"><a class="dl" href="https://github.com/cpncre/blue-fat-fish/releases/download/v1.2.4/blue-fat-fish-forge-1.20.1-1.2.4.jar">下载</a></div>
+        </div>
+
+        <p class="dl-note">1.20.1 停在 v1.2.4：原版 1.20.1 没有重锤，磐石武器做不出来。其余版本均为 v1.3.0。</p>
+      </div>
+    </section>
+
+    <!-- 安装 -->
+    <section class="band ins-band" id="install">
+      <div class="band-in">
+        <div class="sec-title"><span class="no">04</span><h2>安装</h2><span class="tagline">3 STEPS</span></div>
+        <div class="steps">
+          <div class="st"><div class="big">1</div><div class="body"><h4>挑对版本</h4><p>确认 Minecraft 版本与加载器，在上面的表格里找准那一行。</p></div></div>
+          <div class="st"><div class="big">2</div><div class="body"><h4>丢进 mods</h4><p>把 jar 放进 <code>.minecraft/mods/</code>，启动游戏。</p></div></div>
+          <div class="st"><div class="big">3</div><div class="body"><h4>补 Fabric API</h4><p>Fabric 端必须额外安装 <code>Fabric API</code>；Forge 端不用。</p></div></div>
+        </div>
+        <div class="alert">⚠ 同一个 mods 目录只能放一个版本，两个 jar 会因 modId 相同而冲突。</div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="foot-band">
+      <div class="foot-grid">
+        <div class="sig">此模组由作者骑乘蓝色大肥鱼制作而成。</div>
+        <div class="links">
+          <a href="https://github.com/cpncre/blue-fat-fish" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/cpncre/blue-fat-fish/releases" target="_blank" rel="noopener">全部版本</a>
+          <a href="https://bluefish.twtss.top/" target="_blank" rel="noopener">官网</a>
+        </div>
+      </div>
+      <div class="copy">BLUE FAT FISH v1.3.0 — BUILT BY DEEPSEEK-V4.1-FLASH</div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // 侧栏高亮跟随滚动
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function sync(){
+    var y = window.scrollY + 160, idx = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+
+  // 进场
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.band-in, .hero-l, .hero-r').forEach(function(el){
+      el.classList.add('up'); io.observe(el);
+    });
+  }
+</script>
+</body>
+</html>

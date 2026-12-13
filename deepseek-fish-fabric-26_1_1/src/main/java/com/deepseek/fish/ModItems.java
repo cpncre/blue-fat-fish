@@ -98,6 +98,45 @@ public final class ModItems {
             .component(DataComponents.TOOL, MaceItem.createToolProperties()))
     );
 
+    /** 蓝色小肥鱼：铁砧砸下去会变成 token。 */
+    public static final Item BLUE_SMALL_FISH = Registry.register(
+        BuiltInRegistries.ITEM,
+        id("blue_small_fish"),
+        new TooltipItem(new Item.Properties()
+            .setId(key("blue_small_fish"))
+            .stacksTo(64))
+    );
+
+    /** 一亿token：由铁砧砸蓝色小肥鱼获得。 */
+    public static final Item TOKEN = Registry.register(
+        BuiltInRegistries.ITEM,
+        id("token"),
+        new TooltipItem(new Item.Properties()
+            .setId(key("token"))
+            .stacksTo(64))
+    );
+
+    /** 大白饭：回满饥饿与饱和，另附饱和效果 2 分钟。 */
+    public static final FoodProperties RICE_FOOD = new FoodProperties.Builder()
+        .nutrition(20)
+        .saturationModifier(20.0F)
+        .alwaysEdible()
+        .build();
+
+    public static final Consumable RICE_CONSUMABLE = Consumable.builder()
+        .onConsume(new ApplyStatusEffectsConsumeEffect(
+            new MobEffectInstance(MobEffects.SATURATION, 2400, 0), 1.0F))
+        .build();
+
+    public static final Item RICE = Registry.register(
+        BuiltInRegistries.ITEM,
+        id("rice"),
+        new TooltipItem(new Item.Properties()
+            .setId(key("rice"))
+            .food(RICE_FOOD, RICE_CONSUMABLE)
+            .stacksTo(64))
+    );
+
     public static final ResourceKey<CreativeModeTab> FISH_TAB_KEY =
         ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("fish"));
 
@@ -114,6 +153,9 @@ public final class ModItems {
                     output.accept(STEEL_HELMET_FISH);
                     output.accept(BEDROCK_STEEL_HELMET);
                     output.accept(BEDROCK_STEEL_HELMET_FISH);
+                    output.accept(BLUE_SMALL_FISH);
+                    output.accept(TOKEN);
+                    output.accept(RICE);
                 })
                 .build()
         );

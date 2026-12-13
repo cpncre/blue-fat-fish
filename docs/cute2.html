@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝色大肥鱼 · Minecraft 模组</title>
+<meta name="description" content="蓝色大肥鱼 Minecraft 模组：回满饥饿与饱和度，获得生命恢复 I。支持 Fabric 26.x、Forge 26.2 与 Forge 1.20.1。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="蓝色大肥鱼">
+<meta property="og:title" content="蓝色大肥鱼 · Minecraft 模组">
+<meta property="og:description" content="吃下蓝色大肥鱼，回满饥饿与饱和度，并获得生命恢复 I 持续 2 分钟。支持 Fabric 26.x、Forge 26.2 与 Forge 1.20.1。">
+<meta property="og:url" content="https://bluefish.twtss.top/">
+<meta property="og:image" content="https://bluefish.twtss.top/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="蓝色大肥鱼模组角色图">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓝色大肥鱼 · Minecraft 模组">
+<meta name="twitter:description" content="吃下蓝色大肥鱼，回满饥饿与饱和度，并获得生命恢复 I 持续 2 分钟。">
+<meta name="twitter:image" content="https://bluefish.twtss.top/og.jpg">
+<link rel="icon" type="image/png" sizes="128x128" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  @font-face{font-family:"Rounded";src:local("Arial Rounded MT Bold"),local("Segoe UI"),local("PingFang SC")}
+  :root{
+    --paper:#fffbf4;
+    --ink:#4b4557;
+    --soft:#8d87a0;
+    --line:#efe7dd;
+    --peach:#ffd9e0;
+    --peach-d:#e89aab;
+    --mint:#cdeede;
+    --mint-d:#7bbfa4;
+    --sky:#d7ecff;
+    --sky-d:#6ea8cf;
+    --lemon:#fff0bf;
+    --lemon-d:#d9b445;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Rounded","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(760px 460px at 14% -6%, #ffe6ea 0%, rgba(255,230,234,0) 58%),
+      radial-gradient(680px 420px at 88% 2%, #dcefff 0%, rgba(220,239,255,0) 55%),
+      var(--paper);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 纸张横纹 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:repeating-linear-gradient(0deg, rgba(190,175,200,.055) 0 1px, transparent 1px 26px);
+  }
+  .page{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* ============ 封面 ============ */
+  .cover{position:relative;padding:64px 0 40px;text-align:center}
+  .tape{
+    position:absolute;top:22px;left:50%;transform:translateX(-50%) rotate(-2.5deg);
+    width:168px;height:34px;background:rgba(255,206,220,.62);
+    box-shadow:0 2px 6px rgba(160,120,140,.12);
+    clip-path:polygon(2% 0,98% 3%,100% 97%,0 100%);
+  }
+  .hero-wrap{position:relative;display:inline-block;margin-top:8px}
+  .halo{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:238px;height:238px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,214,224,.55) 0%, rgba(255,214,224,0) 68%);
+    filter:blur(2px);
+  }
+  .fish{
+    position:relative;width:168px;height:168px;image-rendering:pixelated;
+    filter:drop-shadow(0 12px 18px rgba(150,120,140,.22));
+    animation:bob 5s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+
+  h1{
+    margin-top:6px;font-size:clamp(2.3rem,7.6vw,3.6rem);font-weight:900;
+    letter-spacing:.04em;line-height:1.15;color:#4a4356;
+    text-shadow:2px 3px 0 #fff, 4px 6px 0 rgba(232,154,171,.22);
+  }
+  .hand{
+    display:inline-block;margin-top:10px;font-size:.78rem;color:var(--soft);
+    letter-spacing:.34em;text-transform:uppercase;transform:rotate(-1.2deg);
+    border-bottom:2px dashed var(--peach);padding-bottom:4px;
+  }
+  .say{
+    position:relative;display:inline-block;margin-top:24px;padding:14px 26px;
+    background:#fff;border-radius:22px 22px 22px 6px;
+    font-size:1rem;font-weight:800;color:#6b5f74;
+    box-shadow:0 6px 0 rgba(232,154,171,.18), 0 12px 22px rgba(160,130,150,.14);
+    transform:rotate(-1deg);
+  }
+  .say::after{
+    content:"";position:absolute;left:14px;bottom:-12px;
+    border-left:12px solid transparent;border-right:0 solid transparent;
+    border-top:13px solid #fff;
+  }
+  .pins{margin-top:22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .pin{
+    padding:6px 14px;border-radius:999px;font-size:.76rem;font-weight:800;color:#6b5f74;
+    background:#fff;box-shadow:0 3px 0 rgba(150,130,160,.14);
+  }
+  .pin.p1{background:var(--peach)}
+  .pin.p2{background:var(--mint)}
+  .pin.p3{background:var(--lemon)}
+  .actions{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .act{
+    display:inline-flex;align-items:center;padding:13px 28px;border-radius:14px;
+    font-weight:900;font-size:.93rem;text-decoration:none;color:#fff;
+    background:linear-gradient(160deg,#f5a9bd,#e08aa0);
+    box-shadow:0 5px 0 #c9738a, 0 12px 20px rgba(224,138,160,.28);
+    transition:transform .14s,box-shadow .14s;
+  }
+  .act:hover{transform:translateY(3px);box-shadow:0 2px 0 #c9738a,0 6px 12px rgba(224,138,160,.24)}
+  .act.alt{
+    background:#fff;color:#7a6f86;border:2px solid var(--line);
+    box-shadow:0 5px 0 rgba(180,165,190,.18),0 12px 20px rgba(160,140,170,.12);
+  }
+  .act.alt:hover{box-shadow:0 2px 0 rgba(180,165,190,.18)}
+
+  /* ============ 通用 ============ */
+  .block{padding:30px 0;position:relative}
+  .title{
+    display:flex;align-items:center;gap:11px;margin-bottom:20px;
+  }
+  .title .mark{
+    width:26px;height:26px;flex:none;border-radius:8px 8px 8px 2px;transform:rotate(-8deg);
+    background:linear-gradient(150deg,var(--peach),var(--lemon));
+    box-shadow:0 2px 0 rgba(180,150,160,.18);
+  }
+  .title h2{font-size:1.22rem;font-weight:900;color:#4a4356;letter-spacing:.02em}
+  .title .sub{
+    font-size:.72rem;color:#b3a9be;font-weight:700;transform:rotate(-1deg);
+    border-bottom:1px dashed #ded3e0;padding-bottom:2px;
+  }
+  .title .dash{flex:1;height:2px;border-radius:2px;
+    background:repeating-linear-gradient(90deg,#eee3d7 0 8px, transparent 8px 16px)}
+
+  /* ============ 物品图鉴（拍立得） ============ */
+  .album{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:20px 16px;padding:6px 2px 4px}
+  .photo{
+    position:relative;background:#fff;border-radius:5px;padding:11px 11px 46px;
+    box-shadow:0 8px 18px rgba(150,125,145,.16), 0 1px 0 rgba(255,255,255,.9) inset;
+    transform:rotate(-2deg);transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .photo:nth-child(2n){transform:rotate(1.8deg)}
+  .photo:nth-child(3n){transform:rotate(-1deg)}
+  .photo:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 16px 28px rgba(150,125,145,.22);z-index:2}
+  .photo::before{
+    content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    width:72px;height:22px;background:rgba(205,238,222,.78);
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+    clip-path:polygon(1% 0,99% 4%,100% 96%,0 100%);
+  }
+  .photo:nth-child(2n)::before{background:rgba(255,214,224,.78);transform:translateX(-50%) rotate(2deg)}
+  .photo:nth-child(3n)::before{background:rgba(255,240,191,.8)}
+  .shot{
+    height:104px;border-radius:3px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#f7f3ee,#fdf9f3);
+    box-shadow:inset 0 0 0 1px rgba(190,175,200,.14);
+  }
+  .shot img{width:64px;height:64px;image-rendering:pixelated}
+  .shot img.small{width:52px;height:52px}
+  .cap{
+    position:absolute;left:0;right:0;bottom:10px;text-align:center;
+    font-size:.86rem;font-weight:900;color:#5b5566;letter-spacing:.02em;
+  }
+  .cap small{
+    display:block;margin-top:3px;font-size:.66rem;font-weight:700;color:#a99fb5;
+    letter-spacing:.06em;
+  }
+  .tags-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;justify-content:center}
+  .tags-row span{
+    font-size:.6rem;font-weight:800;color:#8a8098;padding:2px 7px;border-radius:6px;
+    background:#f6f1eb;
+  }
+
+  /* 图鉴条目下的说明（拍立得外的便签） */
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:12px;margin-top:18px}
+  .note{
+    position:relative;background:#fffdf8;border-radius:4px;padding:16px 16px 15px;
+    box-shadow:0 4px 10px rgba(160,140,160,.10);
+    border-left:4px solid var(--lemon);
+  }
+  .note:nth-child(2n){border-left-color:var(--mint)}
+  .note:nth-child(3n){border-left-color:var(--sky)}
+  .note h4{font-size:.86rem;font-weight:900;color:#544d5f;margin-bottom:5px}
+  .note p{font-size:.79rem;line-height:1.72;color:#8b8299}
+  .note p b{color:#c0718a;font-weight:800}
+
+  /* ============ 配方（手账） ============ */
+  .recipes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.recipes{grid-template-columns:1fr}}
+  .recipe{
+    position:relative;background:#fff;border-radius:14px;padding:20px 18px 18px;
+    box-shadow:0 6px 14px rgba(155,135,155,.12), 0 0 0 2px #fdf6ee;
+  }
+  .recipe h3{
+    font-size:.9rem;font-weight:900;color:#544d5f;margin-bottom:14px;
+    display:inline-block;transform:rotate(-1deg);
+    border-bottom:2px solid var(--peach);padding-bottom:3px;
+  }
+  .line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+  .mat{
+    width:54px;height:54px;border-radius:10px;display:grid;place-items:center;
+    background:#faf6f0;box-shadow:inset 0 0 0 2px #f2ece2;
+  }
+  .mat img{width:30px;height:30px;image-rendering:pixelated}
+  .mat.res{
+    width:66px;height:66px;border-radius:12px;
+    background:linear-gradient(150deg,#fff2f5,#eaf6f2);
+    box-shadow:inset 0 0 0 2px #f6e3ea, 0 4px 10px rgba(200,160,175,.16);
+  }
+  .mat.res img{width:42px;height:42px}
+  .grid3{display:grid;grid-template-columns:repeat(3,46px);gap:5px}
+  .grid3 .g{
+    width:46px;height:46px;border-radius:9px;display:grid;place-items:center;
+    background:#faf6f0;box-shadow:inset 0 0 0 2px #f2ece2;
+  }
+  .grid3 .g.on{background:#fdf1f5;box-shadow:inset 0 0 0 2px #f7dee7}
+  .grid3 .g img{width:28px;height:28px;image-rendering:pixelated}
+  .grid3.col1{grid-template-columns:repeat(1,54px)}
+  .grid3.col1 .g{width:54px;height:54px}
+  .grid3.col1 .g img{width:32px;height:32px}
+  .arrow{font-size:1.05rem;color:#d99aae;font-weight:900;opacity:.9}
+  .hint{margin-top:12px;font-size:.74rem;line-height:1.7;color:#a79db3;text-align:center}
+
+  /* ============ 下载（书签） ============ */
+  .shelf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .book{
+    font-family:inherit;cursor:pointer;border:none;
+    padding:9px 14px 11px;font-size:.78rem;font-weight:900;color:#83798f;
+    background:#fff;border-radius:9px 9px 3px 3px;
+    box-shadow:0 4px 0 rgba(175,158,180,.16);
+    position:relative;transition:transform .15s, box-shadow .15s, color .15s;
+  }
+  .book::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;
+    background:var(--line);
+  }
+  .book:hover{transform:translateY(-2px)}
+  .book.on{
+    color:#4a4356;background:linear-gradient(160deg,#fff3f6,#eef8f3);
+    box-shadow:0 6px 0 rgba(232,154,171,.28), 0 10px 16px rgba(200,160,180,.16);
+  }
+  .book.on::after{background:linear-gradient(90deg,var(--peach),var(--mint))}
+  .ticket{
+    background:#fff;border-radius:14px;padding:18px 20px;
+    box-shadow:0 6px 16px rgba(160,140,160,.12), 0 0 0 2px #fdf6ee;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .ticket .left{flex:1;min-width:220px}
+  .ticket .k{font-size:.68rem;font-weight:800;color:#b7adc2;letter-spacing:.14em;margin-bottom:5px}
+  .ticket .v{
+    font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
+    font-size:.86rem;font-weight:700;color:#6ea8cf;word-break:break-all;line-height:1.6;
+  }
+  .ticket .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{
+    font-family:inherit;cursor:pointer;border:none;text-decoration:none;
+    font-size:.78rem;font-weight:900;padding:9px 15px;border-radius:10px;
+    color:#7a6f86;background:#f7f2ec;box-shadow:0 3px 0 rgba(180,165,190,.16);
+    transition:transform .14s,box-shadow .14s;
+  }
+  .tbtn:hover{transform:translateY(2px);box-shadow:0 1px 0 rgba(180,165,190,.16)}
+  .tbtn.go{
+    color:#fff;background:linear-gradient(160deg,#f5a9bd,#e08aa0);
+    box-shadow:0 3px 0 #c9738a;
+  }
+  .tbtn.go:hover{box-shadow:0 1px 0 #c9738a}
+  .tip{margin-top:11px;font-size:.74rem;line-height:1.7;color:#a99fb5}
+
+  /* ============ 安装 ============ */
+  .flow{display:grid;gap:11px}
+  .flow-i{
+    display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:12px;
+    padding:16px 18px;box-shadow:0 4px 10px rgba(160,140,160,.09);
+  }
+  .flow-i .num{
+    flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    font-weight:900;font-size:.82rem;color:#c0718a;background:var(--peach);
+    transform:rotate(-6deg);box-shadow:0 2px 0 rgba(200,140,160,.18);
+  }
+  .flow-i:nth-child(2n) .num{color:#5f9c86;background:var(--mint);box-shadow:0 2px 0 rgba(120,180,155,.22)}
+  .flow-i:nth-child(3n) .num{color:#b39a3c;background:var(--lemon);box-shadow:0 2px 0 rgba(200,175,90,.22)}
+  .flow-i h4{font-size:.86rem;font-weight:900;color:#544d5f;margin-bottom:3px}
+  .flow-i p{font-size:.79rem;line-height:1.7;color:#8b8299}
+  code{
+    font-family:ui-monospace,Consolas,monospace;font-size:.82em;font-weight:700;
+    background:#f7f2ec;color:#b5718b;padding:2px 6px;border-radius:5px;
+  }
+  .caution{
+    margin-top:13px;display:flex;gap:10px;align-items:flex-start;
+    padding:13px 16px;border-radius:11px;background:#fffaf0;
+    box-shadow:inset 0 0 0 2px #ffeecb;font-size:.78rem;line-height:1.7;color:#a08535;
+  }
+  .caution b{color:#8a6d1c}
+
+  /* ============ 页脚 ============ */
+  .sign{
+    margin-top:34px;padding:26px 0 40px;text-align:center;position:relative;
+  }
+  .sign::before{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:120px;height:8px;border-radius:8px;
+    background:repeating-linear-gradient(90deg,#f2e6da 0 10px,transparent 10px 20px);
+  }
+  .sign .auto{
+    display:inline-block;font-size:.92rem;font-style:italic;color:#8a8098;
+    transform:rotate(-1.4deg);margin-bottom:14px;padding:0 16px;
+    border-bottom:2px dashed #ecd9df;
+  }
+  .sign .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .sign a{color:#b5718b;text-decoration:none;font-weight:800;font-size:.82rem;border-bottom:2px solid #f6dfe6}
+  .sign a:hover{border-bottom-color:#e08aa0}
+  .sign .meta{font-size:.76rem;color:#b7adc2;font-weight:700}
+  .sign .meta a{font-family:ui-monospace,Consolas,monospace;font-size:.76rem}
+
+  /* 进场 */
+  .rise{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .rise.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+  @media(max-width:600px){
+    .cover{padding:52px 0 26px}
+    .fish{width:136px;height:136px}
+    .halo{width:190px;height:190px}
+    .tape{width:130px;height:28px;top:14px}
+    .say{font-size:.92rem;padding:12px 20px}
+    .block{padding:22px 0}
+    .album{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 12px}
+    .shot{height:92px}
+    .shot img{width:56px;height:56px}
+    .recipe{padding:16px 14px}
+    .grid3{grid-template-columns:repeat(3,40px)}
+    .grid3 .g{width:40px;height:40px}
+    .grid3 .g img{width:24px;height:24px}
+  }
+  @media(max-width:400px){
+    .album{grid-template-columns:1fr 1fr}
+    .pin{font-size:.72rem;padding:5px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== 封面 ===== -->
+  <header class="cover">
+    <div class="tape"></div>
+    <div class="hero-wrap">
+      <span class="halo"></span>
+      <img class="fish" src="tex/blue_fat_fish.png" alt="蓝色大肥鱼" width="168" height="168">
+    </div>
+    <h1>蓝色大肥鱼</h1>
+    <div><span class="hand">Blue Fat Fish</span></div>
+    <div><span class="say">呜，布要吃我啊</span></div>
+    <div class="pins">
+      <span class="pin">Minecraft 26.x / 1.20.1</span>
+      <span class="pin p2">Fabric / Forge</span>
+      <span class="pin p1">v1.3.0</span>
+    </div>
+    <div class="actions">
+      <a class="act" href="https://github.com/cpncre/blue-fat-fish/releases/tag/v1.3.0" target="_blank" rel="noopener">下载最新版</a>
+      <a class="act alt" href="https://github.com/cpncre/blue-fat-fish" target="_blank" rel="noopener">查看源码</a>
+    </div>
+  </header>
+
+  <!-- ===== 图鉴 ===== -->
+  <section class="block rise">
+    <div class="title"><span class="mark"></span><h2>物品图鉴</h2><span class="sub">共 5 种</span><span class="dash"></span></div>
+    <div class="album">
+      <div class="photo">
+        <div class="shot"><img src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+        <div class="cap">蓝色大肥鱼<small>BLUE FAT FISH</small></div>
+      </div>
+      <div class="photo">
+        <div class="shot"><img src="tex/steel_helmet.png" alt="钢盔"></div>
+        <div class="cap">钢盔<small>STEEL HELMET</small></div>
+      </div>
+      <div class="photo">
+        <div class="shot"><img src="tex/steel_helmet_fish.png" alt="钢盔大肥鱼"></div>
+        <div class="cap">钢盔大肥鱼<small>HELMET FISH</small></div>
+      </div>
+      <div class="photo">
+        <div class="shot"><img src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
+        <div class="cap">磐石·钢盔<small>BEDROCK HELMET</small></div>
+      </div>
+      <div class="photo">
+        <div class="shot"><img src="tex/bedrock_steel_helmet_fish.png" alt="磐石·钢盔大肥鱼"></div>
+        <div class="cap">磐石·钢盔大肥鱼<small>BEDROCK FISH</small></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <h4>蓝色大肥鱼 · 食物</h4>
+        <p>回满 <b>20 点饥饿</b>与 <b>20 点饱和度</b>，获得 <b>生命恢复 I</b> 两分钟。饥饿值满时也能吃，堆叠 64，钓鱼有 <b>40%</b> 概率产出。</p>
+      </div>
+      <div class="note">
+        <h4>钢盔 · 材料</h4>
+        <p>三块铁锭扣成 <b>倒 V 形</b>即可做出。它本身不提供护甲，是料理下一位的关键材料。</p>
+      </div>
+      <div class="note">
+        <h4>钢盔大肥鱼 · 食物</h4>
+        <p>钢盔扣在鱼头上合成。食用后获得 <b>力量 I</b> 与 <b>抗性提升 I</b>，各持续两分钟。<b>本鱼变强了QWQ</b></p>
+      </div>
+      <div class="note">
+        <h4>磐石·钢盔 · 材料</h4>
+        <p>铁块与钻石环绕、黑曜石铺底、金块托边，正中嵌一块钻石块。<b>哦鲸鲸awa</b></p>
+      </div>
+      <div class="note">
+        <h4>磐石·钢盔大肥鱼 · 武器</h4>
+        <p>鱼在上、磐石钢盔在下。完全等同原版<b>重锤</b>，自带 <b>击退 I</b>，下落砸击范围击退。<b>哦鲸鲸~~~我小小肥鱼也绝非鳝类~！</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 配方 ===== -->
+  <section class="block rise">
+    <div class="title"><span class="mark"></span><h2>合成配方</h2><span class="sub">四张图</span><span class="dash"></span></div>
+    <div class="recipes">
+
+      <div class="recipe">
+        <h3>① 钢盔</h3>
+        <div class="line">
+          <div class="grid3">
+            <div class="g"></div>
+            <div class="g on"><img src="tex/wiki_iron_ingot.png" alt="铁锭"></div>
+            <div class="g"></div>
+            <div class="g on"><img src="tex/wiki_iron_ingot.png" alt="铁锭"></div>
+            <div class="g"></div>
+            <div class="g on"><img src="tex/wiki_iron_ingot.png" alt="铁锭"></div>
+          </div>
+          <span class="arrow">→</span>
+          <div class="mat res"><img src="tex/steel_helmet.png" alt="钢盔"></div>
+        </div>
+        <p class="hint">倒 V 排列：上中 + 左下 + 右下。避开原版水桶的 V 形，防止配方打架。</p>
+      </div>
+
+      <div class="recipe">
+        <h3>② 钢盔大肥鱼</h3>
+        <div class="line">
+          <div class="grid3 col1">
+            <div class="g on"><img src="tex/steel_helmet.png" alt="钢盔"></div>
+            <div class="g on"><img src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+          </div>
+          <span class="arrow">→</span>
+          <div class="mat res"><img src="tex/steel_helmet_fish.png" alt="钢盔大肥鱼"></div>
+        </div>
+        <p class="hint">钢盔在上、蓝色大肥鱼在下，纵向两格。</p>
+      </div>
+
+      <div class="recipe">
+        <h3>③ 磐石·钢盔</h3>
+        <div class="line">
+          <div class="grid3">
+            <div class="g on"><img src="tex/wiki_iron_block.png" alt="铁块"></div>
+            <div class="g on"><img src="tex/wiki_diamond.png" alt="钻石"></div>
+            <div class="g on"><img src="tex/wiki_iron_block.png" alt="铁块"></div>
+            <div class="g on"><img src="tex/wiki_obsidian.png" alt="黑曜石"></div>
+            <div class="g on"><img src="tex/wiki_diamond_block.png" alt="钻石块"></div>
+            <div class="g on"><img src="tex/wiki_obsidian.png" alt="黑曜石"></div>
+            <div class="g on"><img src="tex/wiki_gold_block.png" alt="金块"></div>
+            <div class="g on"><img src="tex/steel_helmet.png" alt="钢盔"></div>
+            <div class="g on"><img src="tex/wiki_gold_block.png" alt="金块"></div>
+          </div>
+          <span class="arrow">→</span>
+          <div class="mat res"><img src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
+        </div>
+        <p class="hint">铁块 / 钻石 / 铁块 · 黑曜石 / 钻石块 / 黑曜石 · 金块 / 钢盔 / 金块</p>
+      </div>
+
+      <div class="recipe">
+        <h3>④ 磐石·钢盔大肥鱼</h3>
+        <div class="line">
+          <div class="grid3 col1">
+            <div class="g on"><img src="tex/blue_fat_fish.png" alt="蓝色大肥鱼"></div>
+            <div class="g on"><img src="tex/bedrock_steel_helmet.png" alt="磐石·钢盔"></div>
+          </div>
+          <span class="arrow">→</span>
+          <div class="mat res"><img src="tex/bedrock_steel_helmet_fish.png" alt="磐石·钢盔大肥鱼"></div>
+        </div>
+        <p class="hint">蓝色大肥鱼在上、磐石·钢盔在下。成品自带击退 I。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 下载 ===== -->
+  <section class="block rise">
+    <div class="title"><span class="mark"></span><h2>下载</h2><span class="sub">挑一个书签</span><span class="dash"></span></div>
+    <div class="shelf" id="shelf"></div>
+    <div class="ticket">
+      <div class="left">
+        <div class="k">已选中</div>
+        <div class="v" id="fname">blue-fat-fish-fabric-26.4-1.3.0.jar</div>
+      </div>
+      <div class="btns">
+        <button class="tbtn" id="copyBtn" type="button">复制链接</button>
+        <a class="tbtn go" id="dlBtn" href="#" target="_blank" rel="noopener">下载</a>
+      </div>
+    </div>
+    <p class="tip">1.20.1 目前停在 <b>v1.2.4</b>：原版 1.20.1 没有重锤，磐石武器做不出来。</p>
+  </section>
+
+  <!-- ===== 安装 ===== -->
+  <section class="block rise">
+    <div class="title"><span class="mark"></span><h2>安装</h2><span class="sub">三步</span><span class="dash"></span></div>
+    <div class="flow">
+      <div class="flow-i"><span class="num">1</span><div><h4>挑对版本</h4><p>先确认你的 Minecraft 版本和加载器，在上面的书签里选好再下载。</p></div></div>
+      <div class="flow-i"><span class="num">2</span><div><h4>丢进 mods</h4><p>把 jar 放进 <code>.minecraft/mods/</code>，然后启动游戏。</p></div></div>
+      <div class="flow-i"><span class="num">3</span><div><h4>补 Fabric API</h4><p>Fabric 端必须额外装 <code>Fabric API</code>；Forge 端不用。</p></div></div>
+    </div>
+    <div class="caution"><span>⚠️</span><div><b>同一个 mods 目录只能放一个版本</b>，两个 jar 会因 modId 相同而冲突。</div></div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="sign">
+    <div class="auto">此模组由作者骑乘蓝色大肥鱼制作而成。</div>
+    <div class="links">
+      <a href="https://github.com/cpncre/blue-fat-fish" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/cpncre/blue-fat-fish/releases" target="_blank" rel="noopener">全部版本</a>
+    </div>
+    <div class="meta">蓝色大肥鱼 · v1.3.0 · 由 DeepSeek-V4.1-Flash 制作</div>
+  </footer>
+</div>
+
+<script>
+  var BASE = 'https://github.com/cpncre/blue-fat-fish/releases/download/';
+  var versions = [
+    { mc:'26.4',   loader:'Fabric', tag:'v1.3.0', file:'blue-fat-fish-fabric-26.4-1.3.0.jar' },
+    { mc:'26.3',   loader:'Fabric', tag:'v1.3.0', file:'blue-fat-fish-fabric-26.3-1.3.0.jar' },
+    { mc:'26.2',   loader:'Fabric', tag:'v1.3.0', file:'blue-fat-fish-fabric-26.2-1.3.0.jar' },
+    { mc:'26.1.2', loader:'Fabric', tag:'v1.3.0', file:'blue-fat-fish-fabric-26.1.2-1.3.0.jar' },
+    { mc:'26.1.1', loader:'Fabric', tag:'v1.3.0', file:'blue-fat-fish-fabric-26.1.1-1.3.0.jar' },
+    { mc:'26.1',   loader:'Fabric', tag:'v1.3.0', file:'blue-fat-fish-fabric-26.1-1.3.0.jar' },
+    { mc:'26.2',   loader:'Forge',  tag:'v1.3.0', file:'blue-fat-fish-forge-26.2-1.3.0.jar' },
+    { mc:'1.20.1', loader:'Forge',  tag:'v1.2.4', file:'blue-fat-fish-forge-1.20.1-1.2.4.jar' }
+  ];
+  var shelf = document.getElementById('shelf');
+  var fnameEl = document.getElementById('fname');
+  var dlBtn = document.getElementById('dlBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var cur = 0;
+
+  versions.forEach(function(v, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'book' + (i === 0 ? ' on' : '');
+    b.textContent = v.mc + ' ' + v.loader + (v.tag === 'v1.2.4' ? ' · v1.2.4' : '');
+    b.addEventListener('click', function(){ pick(i); });
+    shelf.appendChild(b);
+  });
+
+  function pick(i){
+    cur = i;
+    Array.prototype.forEach.call(shelf.children, function(c, j){ c.classList.toggle('on', j === i); });
+    var v = versions[i];
+    fnameEl.textContent = v.file;
+    dlBtn.href = BASE + v.tag + '/' + v.file;
+  }
+  pick(0);
+
+  copyBtn.addEventListener('click', function(){
+    var url = BASE + versions[cur].tag + '/' + versions[cur].file;
+    var done = function(){
+      copyBtn.textContent = '已复制';
+      setTimeout(function(){ copyBtn.textContent = '复制链接'; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rise').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rise').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
