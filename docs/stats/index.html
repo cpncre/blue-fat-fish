@@ -71,10 +71,6 @@
     color:var(--muted);background:rgba(255,209,102,.06);border-left:3px solid var(--gold);
   }
   .note b{color:var(--gold)}
-  .pending{
-    margin-top:12px;padding:16px;border-radius:12px;border:1px dashed var(--line);
-    font-size:.82rem;color:var(--muted);text-align:center;
-  }
   .err{color:#ff9aa9;font-size:.85rem;padding:12px 0}
   .skeleton{color:var(--muted);font-size:.85rem;padding:12px 0}
 </style>
@@ -91,7 +87,7 @@
 <div class="wrap">
   <header>
     <h1>数据面板</h1>
-    <p>下载量取自 GitHub Releases 的附件计数，数据为定时快照，访客统计见下方说明。</p>
+    <p>下载量取自 GitHub Releases 的附件计数，数据为定时快照。</p>
   </header>
 
   <div class="kpis" id="kpis">
@@ -110,21 +106,6 @@
   <h2>最新版本明细</h2>
   <div id="detailBox"><p class="skeleton">加载中…</p></div>
 
-  <h2>访客统计</h2>
-  <div class="pending" id="visitBox">
-    <p style="margin-bottom:10px">访客数据已接入 <b style="color:var(--accent2)">Cloudflare Web Analytics</b>，
-    统计结果在 Cloudflare 后台查看（第三方数据，无法直接嵌入本页）。</p>
-    <a href="https://dash.cloudflare.com/?to=/:account/web-analytics"
-       target="_blank" rel="noopener"
-       style="display:inline-block;padding:10px 20px;border-radius:10px;
-              background:rgba(94,200,242,.14);border:1px solid rgba(94,200,242,.4);
-              color:var(--accent2);font-weight:700;font-size:.84rem">
-      打开 Cloudflare 数据后台 →
-    </a>
-    <p style="margin-top:12px;font-size:.76rem;color:#5c7a8e">
-      首次数据大约在脚本上线后 5～30 分钟出现，新站点可能要等更久。
-    </p>
-  </div>
 
   <p class="note">
     <b id="snapNote" style="color:var(--muted);font-weight:600"></b><br>
