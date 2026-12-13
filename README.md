@@ -2,7 +2,7 @@
 
 一个 Minecraft 食物模组：从「蓝色大肥鱼」一路吃到「磐石·钢盔大肥鱼」，共 8 种物品。吃鱼回满饥饿与饱和度，还能把大肥鱼拆小、用铁砧压榨成 token，最后做成大白饭。
 
-**官网** https://bluefish.twtss.top ｜ **下载** [Releases](../../releases)
+**官网** https://bluefish.twtss.top ｜ **下载** [Releases](../../releases) ｜ **玩家指南** [GUIDE.md](GUIDE.md)
 
 ![蓝色大肥鱼](deepseek-fish-mod/src/main/resources/assets/deepseekfish/textures/item/blue_fat_fish.png)
 
