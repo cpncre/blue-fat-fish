@@ -91,7 +91,7 @@
 <div class="wrap">
   <header>
     <h1>数据面板</h1>
-    <p>下载量实时取自 GitHub Releases，访客统计见下方说明。</p>
+    <p>下载量取自 GitHub Releases 的附件计数，数据为定时快照，访客统计见下方说明。</p>
   </header>
 
   <div class="kpis" id="kpis">
@@ -127,6 +127,7 @@
   </div>
 
   <p class="note">
+    <b id="snapNote" style="color:var(--muted);font-weight:600"></b><br>
     <b>说明</b>：下载量来自 GitHub 的附件计数，只统计 <b>Releases 里的 jar 下载</b>，
     不含网页浏览、也不含通过其他渠道分发的数量。GitHub Pages 本身不提供访客数据。
   </p>
@@ -134,10 +135,9 @@
 
 <script>
 (function(){
-  var API = 'https://api.github.com/repos/cpncre/blue-fat-fish/releases?per_page=100';
+  var DATA = './data.json';
 
-  function fmt(n){ return n.toLocaleString('zh-CN'); }
-
+  function fmt(n){ return Number(n).toLocaleString('zh-CN'); }
   function el(tag, cls, text){
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -145,91 +145,73 @@
     return e;
   }
 
-  function parsePlat(name){
-    if (/forge-26/.test(name)) return 'Forge 26.2';
-    if (/forge-1\.20\.1/.test(name)) return 'Forge 1.20.1';
-    var m = name.match(/fabric-([\d.]+)/);
-    return m ? 'Fabric ' + m[1] : '其他';
-  }
-
-  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+  fetch(DATA, { cache: 'no-cache' })
     .then(function(r){
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     })
-    .then(function(rels){
-      if (!rels.length) throw new Error('没有 release 数据');
-
-      rels.sort(function(a,b){ return new Date(a.created_at) - new Date(b.created_at); });
-
-      var total = 0, plat = {}, maxFile = { name:'', n:0 }, latest = rels[rels.length-1];
-
-      rels.forEach(function(r){
-        r.assets.forEach(function(a){
-          total += a.download_count;
-          var p = parsePlat(a.name);
-          plat[p] = (plat[p] || 0) + a.download_count;
-          if (a.download_count > maxFile.n) maxFile = { name: a.name, n: a.download_count };
-        });
-      });
-
-      var latestSum = latest.assets.reduce(function(s,a){ return s + a.download_count; }, 0);
-
-      document.getElementById('kTotal').textContent = fmt(total);
-      document.getElementById('kVer').textContent = rels.length;
-      document.getElementById('kLatest').innerHTML = fmt(latestSum) + '<small>' + latest.tag_name + '</small>';
-      document.getElementById('kMax').textContent = fmt(maxFile.n);
+    .then(function(d){
+      document.getElementById('kTotal').textContent = fmt(d.total);
+      document.getElementById('kVer').textContent = d.releaseCount;
+      document.getElementById('kLatest').innerHTML = fmt(d.latest.sum) + '<small>' + d.latest.tag + '</small>';
+      document.getElementById('kMax').textContent = fmt(d.maxFile.count);
 
       // 各版本
       var vb = document.getElementById('verBox');
       vb.innerHTML = '';
-      var t = el('table','tbl');
-      t.innerHTML = '<tr><th>版本</th><th>发布日期</th><th>附件</th><th style="text-align:right">下载</th></tr>';
-      rels.slice().reverse().forEach(function(r){
-        var sum = r.assets.reduce(function(s,a){ return s + a.download_count; }, 0);
+      var t1 = el('table','tbl');
+      t1.innerHTML = '<tr><th>版本</th><th>发布日期</th><th>附件</th><th style="text-align:right">下载</th></tr>';
+      d.releases.slice().reverse().forEach(function(r){
         var tr = el('tr');
-        tr.appendChild(el('td','', r.tag_name));
-        tr.appendChild(el('td','', r.created_at.slice(0,10)));
+        tr.appendChild(el('td','', r.tag));
+        tr.appendChild(el('td','', r.date));
         tr.appendChild(el('td','', r.assets.length));
-        var n = el('td','num', sum);
-        tr.appendChild(n);
-        t.appendChild(tr);
+        tr.appendChild(el('td','num', fmt(r.sum)));
+        t1.appendChild(tr);
       });
-      vb.appendChild(t);
+      vb.appendChild(t1);
 
       // 平台分布
       var pb = document.getElementById('platBox');
       pb.innerHTML = '';
-      var keys = Object.keys(plat).sort(function(a,b){ return plat[b] - plat[a]; });
-      var max = Math.max.apply(null, keys.map(function(k){ return plat[k]; }).concat([1]));
+      var keys = Object.keys(d.platforms);
+      var max = Math.max.apply(null, keys.map(function(k){ return d.platforms[k]; }).concat([1]));
       keys.forEach(function(k){
         var row = el('div','bar-row');
         row.appendChild(el('span','lb', k));
         var tr = el('div','tr');
         var i = el('i');
-        i.style.width = Math.max(2, Math.round(plat[k] / max * 100)) + '%';
+        i.style.width = Math.max(2, Math.round(d.platforms[k] / max * 100)) + '%';
         tr.appendChild(i);
         row.appendChild(tr);
-        row.appendChild(el('span','vl', fmt(plat[k])));
+        row.appendChild(el('span','vl', fmt(d.platforms[k])));
         pb.appendChild(row);
       });
 
       // 最新版明细
+      var latest = d.releases[d.releases.length - 1];
       var db = document.getElementById('detailBox');
       db.innerHTML = '';
+      var cap = el('p','', latest.tag + ' · ' + latest.date);
+      cap.style.cssText = 'font-size:.78rem;color:var(--muted);margin:-4px 0 8px';
+      db.appendChild(cap);
       var t2 = el('table','tbl');
       t2.innerHTML = '<tr><th>文件</th><th style="text-align:right">下载</th></tr>';
-      latest.assets.slice().sort(function(a,b){ return b.download_count - a.download_count; })
-        .forEach(function(a){
-          var tr = el('tr');
-          tr.appendChild(el('td','', a.name));
-          tr.appendChild(el('td','num', a.download_count));
-          t2.appendChild(tr);
-        });
+      latest.assets.forEach(function(a){
+        var tr = el('tr');
+        tr.appendChild(el('td','', a.name));
+        tr.appendChild(el('td','num', fmt(a.count)));
+        t2.appendChild(tr);
+      });
       db.appendChild(t2);
+
+      // 快照时间
+      var note = document.getElementById('snapNote');
+      if (note) note.textContent = '数据快照：' + d.generatedAt + '（重新生成 tools/gen_stats.py 可刷新）';
     })
     .catch(function(e){
-      document.getElementById('verBox').innerHTML = '<p class="err">读取失败：' + e.message + '（可能是网络或 GitHub API 限流，刷新重试）</p>';
+      document.getElementById('verBox').innerHTML =
+        '<p class="err">读取本地数据失败：' + e.message + '。数据文件应在 docs/stats/data.json，运行 tools/gen_stats.py 可重新生成。</p>';
       document.getElementById('platBox').innerHTML = '';
       document.getElementById('detailBox').innerHTML = '';
     });
