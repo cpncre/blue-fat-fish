@@ -233,6 +233,28 @@
   }
   .arrow{color:var(--accent);font-size:1.3rem}
 
+  .anvil{margin-top:14px}
+  .smash{
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+    padding:16px 0 18px;
+  }
+  .anvil-svg{
+    width:84px;height:66px;
+    filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));
+  }
+  .drop{
+    font-size:1.2rem;font-weight:900;color:var(--accent);
+    animation:fall 1.6s ease-in-out infinite;
+  }
+  @keyframes fall{0%,100%{transform:translateY(-4px);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+  .smash-item{
+    width:46px;height:46px;image-rendering:pixelated;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
+  }
+  .anvil-text{
+    font-size:.85rem;line-height:1.85;color:var(--soft);
+  }
+  .anvil-text b{color:var(--text);font-weight:800}
   .bar-row{margin-bottom:16px}
   .bar-row:last-child{margin-bottom:0}
   .bar-top{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:7px;color:var(--muted)}
@@ -443,6 +465,32 @@
           <div class="bar"><i class="gold" style="width:5%"></i></div>
         </div>
       </div>
+    </div>
+
+    <div class="panel anvil">
+      <h3>铁砧压榨</h3>
+      <div class="smash">
+        <svg class="anvil-svg" viewBox="0 0 84 66" aria-label="铁砧">
+          <path d="M8 12 H74 L64 25 H24 Z" fill="#b9cde0" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8 12 L0 18 L8 24 Z" fill="#94a9bd" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8 13 H74 L70 16 H12 Z" fill="#e3eef8" opacity=".65"/>
+          <path d="M26 25 H62 L64 41 H24 Z" fill="#9db3c7" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M27 26 H34 L33 41 H26 Z" fill="#d3e2ef" opacity=".5"/>
+          <path d="M16 41 H58 L64 57 H10 Z" fill="#b9cde0" stroke="#455868" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 55 H62 L64 57 H10 Z" fill="#6c8194"/>
+          <path d="M18 42 H26 L24 55 H16 Z" fill="#dbe8f4" opacity=".45"/>
+        </svg>
+        <span class="drop">↓</span>
+        <img class="smash-item" src="tex/blue_small_fish.png" alt="蓝色小肥鱼">
+        <span class="arrow">→</span>
+        <img class="smash-item" src="tex/token.png" alt="一亿token">
+      </div>
+      <p class="anvil-text">
+        「压榨」这件事在 Minecraft 里没什么趁手的表达。挑来挑去，只有<b>铁砧从头顶落下来那一下</b>最够分量——于是它就成了把大肥鱼榨成一亿token 的方式。本意就是想压它一把。
+      </p>
+      <p class="note" style="margin-top:10px">
+        规则：铁砧落下来压住地上的蓝色小肥鱼，<b>1 只换 1 个</b>。完好的、裂开的、破损的三种铁砧都算。
+      </p>
     </div>
   </section>
 
