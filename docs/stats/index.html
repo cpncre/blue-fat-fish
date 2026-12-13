@@ -112,8 +112,18 @@
 
   <h2>访客统计</h2>
   <div class="pending" id="visitBox">
-    访客统计尚未接入。<br>
-    需要先选择统计服务（Cloudflare Web Analytics / 国内统计 / 自建），接入后这里会显示访问量。
+    <p style="margin-bottom:10px">访客数据已接入 <b style="color:var(--accent2)">Cloudflare Web Analytics</b>，
+    统计结果在 Cloudflare 后台查看（第三方数据，无法直接嵌入本页）。</p>
+    <a href="https://dash.cloudflare.com/?to=/:account/web-analytics"
+       target="_blank" rel="noopener"
+       style="display:inline-block;padding:10px 20px;border-radius:10px;
+              background:rgba(94,200,242,.14);border:1px solid rgba(94,200,242,.4);
+              color:var(--accent2);font-weight:700;font-size:.84rem">
+      打开 Cloudflare 数据后台 →
+    </a>
+    <p style="margin-top:12px;font-size:.76rem;color:#5c7a8e">
+      首次数据大约在脚本上线后 5～30 分钟出现，新站点可能要等更久。
+    </p>
   </div>
 
   <p class="note">
