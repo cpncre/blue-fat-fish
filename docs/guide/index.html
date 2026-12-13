@@ -117,13 +117,35 @@
   .steps p{font-size:.9rem;color:#b9d4e4}
   .steps b{color:var(--accent2)}
 
-  /* 链路图 */
+  /* 链路图（结构化） */
   .chain{
-    padding:20px 16px;border-radius:14px;margin:18px 0;
-    background:rgba(94,200,242,.05);border:1px solid var(--line);
-    font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
-    font-size:.8rem;line-height:2.1;color:var(--muted);
-    overflow-x:auto;white-space:pre;
+    display:grid;gap:16px;padding:18px;border-radius:14px;margin:18px 0;
+    background:rgba(94,200,242,.045);border:1px solid var(--line);
+  }
+  .cg{padding-left:12px;border-left:2px solid rgba(94,200,242,.22)}
+  .cg-tag{
+    font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--muted);
+    margin-bottom:9px;
+  }
+  .crow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+  .crow .n{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;border-radius:9px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line);
+    font-size:.79rem;color:#c3dbeb;white-space:nowrap;
+  }
+  .crow .n img{width:20px;height:20px;image-rendering:pixelated}
+  .crow .n.res{border-color:rgba(94,200,242,.4);background:rgba(94,200,242,.12);color:var(--accent2)}
+  .crow .n.res.warm{border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.10);color:var(--gold)}
+  .crow .n.anvil,.crow .n.bowl,.crow .n.mats{
+    color:var(--muted);font-size:.75rem;background:transparent;border-style:dashed;
+  }
+  .crow .op{color:var(--muted);font-size:.8rem}
+  .crow .ar{color:var(--accent);font-size:.85rem;font-weight:700}
+  .cg-note{font-size:.76rem;color:var(--muted);margin:2px 0 0}
+  @media(max-width:560px){
+    .crow .n{font-size:.74rem;padding:4px 8px}
+    .crow .n img{width:17px;height:17px}
   }
   .chain b{color:var(--accent2);font-weight:700}
   .chain .g{color:var(--gold)}
@@ -258,12 +280,62 @@
       <li><span class="n">3</span><p>想继续往下玩，就照着下面这张图走——它把整条链路都画好了。</p></li>
     </ol>
 
-    <div class="chain"><b>蓝色大肥鱼</b> ──▸ 钢盔大肥鱼 ──▸ <b>磐石·钢盔大肥鱼</b>（重锤）
-     │                                  ↑
-     ├── 4× 蓝色小肥鱼 ──▸ <b>一亿token</b> ──┘
-     │                          │
-     │                          └── 8 token + 1 碗 ──▸ <span class="g">大白饭</span>
-     └── 钓鱼 40% 也能出</div>
+    <div class="chain">
+      <div class="cg">
+        <div class="cg-tag">食物线</div>
+        <div class="crow">
+          <span class="n"><img src="../tex/steel_helmet.png" alt=""><span>钢盔</span></span>
+          <span class="op">+</span>
+          <span class="n"><img src="../tex/blue_fat_fish.png" alt=""><span>蓝色大肥鱼</span></span>
+          <span class="ar">→</span>
+          <span class="n res"><img src="../tex/steel_helmet_fish.png" alt=""><span>钢盔大肥鱼</span></span>
+        </div>
+        <p class="cg-note">钢盔在上、鱼在下。吃掉它变强，但它还不是终点。</p>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">榨取线</div>
+        <div class="crow">
+          <span class="n"><img src="../tex/blue_fat_fish.png" alt=""><span>蓝色大肥鱼</span></span>
+          <span class="ar">÷ 4 →</span>
+          <span class="n res"><img src="../tex/blue_small_fish.png" alt=""><span>蓝色小肥鱼 ×4</span></span>
+        </div>
+        <div class="crow">
+          <span class="n"><img src="../tex/blue_small_fish.png" alt=""><span>蓝色小肥鱼</span></span>
+          <span class="op">+</span>
+          <span class="n anvil">铁砧砸</span>
+          <span class="ar">→</span>
+          <span class="n res"><img src="../tex/token.png" alt=""><span>一亿token</span></span>
+        </div>
+        <div class="crow">
+          <span class="n"><img src="../tex/token.png" alt=""><span>一亿token ×8</span></span>
+          <span class="op">+</span>
+          <span class="n bowl">碗</span>
+          <span class="ar">→</span>
+          <span class="n res warm"><img src="../tex/rice.png" alt=""><span>大白饭</span></span>
+        </div>
+        <p class="cg-note">鱼要丢在地上，铁砧要真的落下来砸中它，一只换一个。</p>
+      </div>
+
+      <div class="cg">
+        <div class="cg-tag">重锤线</div>
+        <div class="crow">
+          <span class="n"><img src="../tex/steel_helmet.png" alt=""><span>钢盔</span></span>
+          <span class="op">+</span>
+          <span class="n mats">铁块·钻石·黑曜石·钻石块·金块</span>
+          <span class="ar">→</span>
+          <span class="n res"><img src="../tex/bedrock_steel_helmet.png" alt=""><span>磐石·钢盔</span></span>
+        </div>
+        <div class="crow">
+          <span class="n"><img src="../tex/bedrock_steel_helmet.png" alt=""><span>磐石·钢盔</span></span>
+          <span class="op">+</span>
+          <span class="n"><img src="../tex/blue_fat_fish.png" alt=""><span>蓝色大肥鱼</span></span>
+          <span class="ar">→</span>
+          <span class="n res warm"><img src="../tex/bedrock_steel_helmet_fish.png" alt=""><span>磐石·钢盔大肥鱼</span></span>
+        </div>
+        <p class="cg-note">鱼在上、磐石钢盔在下。这条线跟 token 完全无关，别走错。</p>
+      </div>
+    </div>
   </section>
 
   <section id="items">
