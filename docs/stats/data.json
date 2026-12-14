@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-13 07:15 UTC",
+  "generatedAt": "2026-12-14 16:37 UTC",
   "repo": "cpncre/blue-fat-fish",
-  "total": 55,
+  "total": 57,
   "releaseCount": 6,
   "latest": {
     "tag": "v1.4.0",
-    "sum": 14
+    "sum": 16
   },
   "maxFile": {
     "name": "blue-fat-fish-fabric-26.4-1.4.0.jar",
@@ -14,9 +14,9 @@
   "platforms": {
     "Fabric 26.4": 12,
     "Fabric 26.3": 9,
+    "Fabric 26.1.2": 8,
     "Fabric 26.1": 6,
     "Fabric 26.1.1": 6,
-    "Fabric 26.1.2": 6,
     "Fabric 26.2": 6,
     "Forge 26.2": 6,
     "Forge 1.20.1": 4
@@ -206,15 +206,15 @@
           "count": 7
         },
         {
+          "name": "blue-fat-fish-fabric-26.1.2-1.4.0.jar",
+          "count": 3
+        },
+        {
           "name": "blue-fat-fish-fabric-26.1-1.4.0.jar",
           "count": 1
         },
         {
           "name": "blue-fat-fish-fabric-26.1.1-1.4.0.jar",
-          "count": 1
-        },
-        {
-          "name": "blue-fat-fish-fabric-26.1.2-1.4.0.jar",
           "count": 1
         },
         {
@@ -234,7 +234,7 @@
           "count": 1
         }
       ],
-      "sum": 14
+      "sum": 16
     }
   ]
 }
