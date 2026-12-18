@@ -140,37 +140,42 @@
 
 ---
 
-## 6. 权限：让它只能改这一个仓库怎么配
+## 6. 权限：给完整的本仓库权限，但只限这一个仓库
 
-GitHub 侧的核心原则：**别用你自己账号的 `gh auth login` 全量授权**（那样它能操作你名下所有仓库）。用下面任一种把权限锁到 blue-fat-fish：
+核心原则：**别用 cpncre 本人账号做 `gh auth login` 全量授权**（那样的 `repo` scope 覆盖名下所有仓库）。要「完整权限 + 只限 blue-fat-fish」，用 **Fine-grained PAT 只勾这一个仓库**——token 本身访问不到其他仓库，但在这个仓库里可以拿到全部权限。
 
-### 方案 A（推荐）：Fine-grained Personal Access Token（细粒度 PAT）
+### 方案 A（推荐）：Fine-grained PAT（只选 blue-fat-fish，授予完整仓库权限）
 
 1. GitHub 头像 → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**
-2. **Expiration**：30 或 90 天（到期轮换）
+2. **Token name**：如 `blue-fat-fish-agent`；**Expiration**：建议 90 天（最长 1 年，到期轮换）
 3. **Repository access**：选 **Only select repositories** → 只勾 `blue-fat-fish`
-4. **Permissions**（按需要最小授权）：
-   - `Contents`: **Read and write**（代码 push、tag、Release 资产都靠它）
-   - `Workflows`: **Read and write**（只有需要改 `.github/workflows` 时才给；不给也能正常推业务代码）
-   - `Actions`: **Read and write**（只有需要触发/取消工作流时才给）
-   - `Metadata`: Read（自动包含，不用管）
-   - 其余全部 `No access`；**不要**给 `Administration`（改了就能改仓库设置/删内容）、`Pages`
+4. **Repository permissions**（完整仓库权限）：
+   - `Contents`: **Read and write** — 代码 push、tag、Release 及其附件
+   - `Workflows`: **Read and write** — 推送/修改 `.github/workflows`
+   - `Actions`: **Read and write** — 触发、取消、重跑工作流，看运行日志
+   - `Administration`: **Read and write** — 改仓库设置、描述、topics、协作者等。⚠️ **含删除仓库、改可见性**，给了就等于把仓库完全交出去
+   - `Pages`: **Read and write** — 改 Pages 配置、自定义域、强制 HTTPS（日常改 `docs/` 只需要 Contents）
+   - `Metadata`: Read（自动带，不用管）
+   - 其余（Issues / Pull requests / Secrets 等）按需要再开，当前流程用不到
 5. 生成后复制 token（只显示一次）。
 6. 新电脑：
    ```bash
-   gh auth login --with-token < token.txt
-   # 或只设环境变量，避免写盘：
-   # setx GH_TOKEN <token>（Windows）
+   gh auth login --with-token < token.txt   # 或只设 GH_TOKEN 环境变量
+   gh auth setup-git                        # 让 git push 复用 gh 的凭证
+   git clone https://github.com/cpncre/blue-fat-fish.git
    ```
-   验证：`gh auth status` 应只显示这个 token 的权限；`git push` 正常、访问其他仓库应 404/403。
+   验证：`gh auth status` 能看到该 token；`gh api repos/cpncre/blue-fat-fish` 正常；`gh api repos/cpncre/<其他仓库>` 应返回 404。
+7. **不要把 token 写进仓库、提示词或聊天记录**；放仓库外的文件或环境变量。
 
-### 方案 B：Deploy key（SSH，只能 push 这一个仓库）
+> 如果只想要「日常开发全权但不让 AI 能删仓库」：把 `Administration` 去掉（或设为只读），其余四项就足够完成改代码、构建、发 Release、跑 Actions、改网页。
 
-仓库 **Settings → Deploy keys → Add deploy key**，勾 **Allow write access**。只能做 git 读写，**调 API 发 Release 不行**（仍需 PAT 或网页操作）。
+### 方案 B：专用小号当 Admin 协作者（有独立身份）
 
-### 方案 C：专用小号当协作者
+新建一个 GitHub 账号 → 仓库 **Settings → Collaborators** 邀请，角色选 **Admin**。该账号在这一个仓库里拥有完整权限（含设置/删除），但看不到、改不了你名下其他仓库。代价是要养一个小号。适合想让「另一个智能体」有自己独立 GitHub 身份的场景。
 
-新建一个 GitHub 账号，仓库 Settings → Collaborators 邀请成 **Write** 权限。该账号只能看到被邀请的仓库。代价是要维护一个小号。
+### 方案 C：Deploy key（仅 git 读写，不推荐用于本项目）
+
+仓库 **Settings → Deploy keys → Add deploy key**，勾 Allow write access。只能 push/pull，**不能调 API 发 Release、不能改设置**，不满足「完整权限」。
 
 ### 一点提醒
 
