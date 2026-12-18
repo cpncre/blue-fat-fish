@@ -1,8 +1,9 @@
 # 交接文档：蓝色大肥鱼 Minecraft 模组
 
-> 交接时间：2026-12-17　当前版本：**v1.4.0**
+> 交接时间：2026-12-18　当前版本：**v1.4.0**
 > 这份文档给人看：「这个项目是什么、现在到哪了、怎么跑、怎么发版、权限怎么收」。
-> 给 AI 的操作规范在 [`AGENTS.md`](AGENTS.md)；老的 2026-12-02 交接文档是历史记录（第 7 节坑位仍有效），已经过时的地方以本文件为准。
+> 给 AI 的操作规范在 [`AGENTS.md`](AGENTS.md)；这次交接的 AI 请先读压缩包根目录的 `00-给AI先读.md`。
+> 老的 2026-12-02 交接文档是历史记录（第 7 节坑位仍有效），已经过时的地方以本文件为准。
 
 ---
 
@@ -83,22 +84,25 @@
 ├─ .github/workflows/update-stats.yml  自动刷新快照
 ├─ deepseek-fish-*           8 个工程（每个都是一套独立 Gradle 项目）
 └─ 本地非仓库产物（不在 git）：
-   C:\Users\cpnink\Desktop\deepseek-fish\mod\    ← 给玩家下载的 jar 集合
-   _backup/                                    ← 旧图标备份
-   _buildlogs/                                 ← 构建日志/截图（可删）
+   mod/                        ← 给玩家下载的 jar 集合（本交接包已附带）
+   _backup/                    ← 旧图标/抠图素材备份（本交接包已附带）
+   _art-source/                ← 原始美术素材（本交接包已附带）
 ```
 
 > `mod` 里只保留**最新版本**的 jar，旧版本按 `<版本号>/` 子目录归档（这是用户明确要求）。仓库里只有源码，jar 全部走 Release 附件。
+>
+> 交接包里的 `mod/` 就是原机器 `C:\Users\cpnink\Desktop\deepseek-fish\mod` 的完整拷贝（根目录 8 个 1.4.0 + 历史归档 1.2.0–1.3.0）。新机器上把它放在工作区根目录（与 8 个工程同级）即可，后续发版/归档都按 `mod/` 操作，文档里的相对路径都以它为准。
 
 ---
 
 ## 3. 新电脑环境准备
 
-1. **JDK**：26.x 用 JDK 25，1.20.1 用 JDK 17。Windows 上装 Azul Zulu 对应版本；路径按自己机器来（旧机器是 `C:\Program Files\Zulu\zulu-25` / `zulu-17`）。
-2. **Gradle**：用 wrapper 或装 9.8.0（26.x）/ 8.1.1（1.20.1）。工程里带 `gradlew`，但旧机器一直直接用 `gradle.bat -p <工程> build`。
+1. **JDK**：26.x 用 JDK 25，1.20.1 用 JDK 17。Windows 上装 Azul Zulu 对应版本；路径按自己机器来（原机器是 `C:\Program Files\Zulu\zulu-25` / `zulu-17`）。
+2. **Gradle**：用 wrapper 或装 9.8.0（26.x）/ 8.1.1（1.20.1）。工程里带 `gradlew`（部分工程没有），原机器一直直接用 `gradle.bat -p <工程> build`。
 3. **gh CLI**：装 GitHub CLI，用**受限凭据**登录（见第 6 节）。
 4. **网络**：首次构建要下 Minecraft/Fabric/Forge 依赖；如果下载卡住，检查 `gradle.properties` 里有没有残留代理（见坑）。
-5. 克隆仓库：`git clone https://github.com/cpncre/blue-fat-fish.git`
+5. 获取工程：`git clone https://github.com/cpncre/blue-fat-fish.git`；**或直接用本交接压缩包**——它包含完整仓库快照（含 `.git` 历史）、`mod/`、素材与入口文档，解压到工作区即可，相当于已 clone。
+6. 还需要 Python 3（生成下载量快照 `tools/gen_stats.py` 用）与 Git。
 
 ---
 
