@@ -1,18 +1,16 @@
 {
   "parent": "deepseekfish:blue_fat_fish",
   "criteria": {
-    "eat_steel_helmet_fish": {
-      "trigger": "minecraft:consume_item",
+    "craft_steel_helmet_fish": {
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "item": {
-          "items": "deepseekfish:steel_helmet_fish"
-        }
+        "recipe_id": "deepseekfish:steel_helmet_fish"
       }
     }
   },
   "requirements": [
     [
-      "eat_steel_helmet_fish"
+      "craft_steel_helmet_fish"
     ]
   ],
   "display": {

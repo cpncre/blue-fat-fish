@@ -1,0 +1,37 @@
+{
+  "parent": "deepseekfish:blue_fat_fish",
+  "criteria": {
+    "has_steel_basin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "deepseekfish:steel_basin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_steel_basin"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "item": "deepseekfish:steel_basin"
+    },
+    "title": {
+      "translate": "advancement.deepseekfish.steel_basin"
+    },
+    "description": {
+      "translate": "advancement.deepseekfish.steel_basin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

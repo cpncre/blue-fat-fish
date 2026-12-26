@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "deepseekfish:item/fish_rice_bowl"
+  }
+}

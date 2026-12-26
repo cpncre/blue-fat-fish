@@ -20,5 +20,17 @@
   "item.deepseekfish.token": "一亿token",
   "item.deepseekfish.token.tooltip": "Token来！Token来！",
   "item.deepseekfish.rice": "大白饭",
-  "item.deepseekfish.rice.tooltip": "好耶(星星眼)！是大白饭！嗷呜~"
+  "item.deepseekfish.rice.tooltip": "好耶(星星眼)！是大白饭！嗷呜~",
+  "item.deepseekfish.fainted_fish": "晕倒的大肥鱼",
+  "item.deepseekfish.steel_basin": "钢盆",
+  "item.deepseekfish.steel_basin.tooltip": "这简直是神器啊qwq！！",
+  "item.deepseekfish.water_basin": "水盆",
+  "item.deepseekfish.lava_basin": "岩浆盆",
+  "item.deepseekfish.milk_basin": "奶盆",
+  "item.deepseekfish.big_steel_basin": "大钢盆",
+  "item.deepseekfish.big_steel_basin.tooltip": "太大了装东西拿不起来了捏~",
+  "item.deepseekfish.rice_fish": "吃白饭的大肥鱼",
+  "item.deepseekfish.fish_rice_bowl": "大肥鱼盖浇饭",
+  "advancement.deepseekfish.steel_basin": "沃让你~~飞~起来~~",
+  "advancement.deepseekfish.steel_basin.description": "合成一个钢盆"
 }

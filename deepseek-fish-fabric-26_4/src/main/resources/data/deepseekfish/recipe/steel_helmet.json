@@ -1,11 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " I ",
-    "I I"
+    "III",
+    "ICI"
   ],
   "key": {
-    "I": "minecraft:iron_ingot"
+    "I": "minecraft:iron_block",
+    "C": "minecraft:coal"
   },
   "result": {
     "id": "deepseekfish:steel_helmet",

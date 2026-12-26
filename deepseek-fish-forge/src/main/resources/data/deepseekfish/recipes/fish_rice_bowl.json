@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "RFR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "deepseekfish:rice"
+    },
+    "F": {
+      "item": "deepseekfish:blue_fat_fish"
+    }
+  },
+  "result": {
+    "item": "deepseekfish:fish_rice_bowl",
+    "count": 1
+  }
+}

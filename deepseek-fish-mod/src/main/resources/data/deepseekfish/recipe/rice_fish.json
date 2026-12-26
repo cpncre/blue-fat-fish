@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "deepseekfish:rice",
+    "deepseekfish:blue_fat_fish"
+  ],
+  "result": {
+    "id": "deepseekfish:rice_fish",
+    "count": 1
+  }
+}

@@ -7,6 +7,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -29,7 +32,30 @@ public class DeepSeekFishMod {
         ModItems.TABS.register(modBusGroup);
         LivingDeathEvent.BUS.addListener(this::onLivingDeath);
         TickEvent.LevelTickEvent.Post.BUS.addListener(this::onLevelTick);
+        LivingFallEvent.BUS.addListener(this::onLivingFall);
         LOGGER.info("蓝色大肥鱼模组加载完成！");
+    }
+
+    /**
+     * 戴着钢盔受到摔落伤害时：免去摔落伤害，并在落点产生爆炸。
+     * 爆炸最大伤害 = 摔落伤害；范围与 TNT 相同，摔落伤害每多 32 点范围再加一个 TNT。
+     * 返回 true 表示取消这次摔落伤害。
+     */
+    private boolean onLivingFall(LivingFallEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (!entity.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.STEEL_HELMET.get())) {
+            return false;
+        }
+        float amount = (float) Math.floor(event.getDistance() * event.getDamageMultiplier() - 3.0F);
+        if (amount <= 0.0F) {
+            return false;
+        }
+        if (entity.level() instanceof ServerLevel level) {
+            float radius = FishExplosion.TNT_RADIUS * (1.0F + (int) (amount / 32.0F));
+            FishExplosion.explode(level, entity, entity.getX(), entity.getY(), entity.getZ(),
+                radius, amount, false, false, true, false, entity, null, false, 1.0F);
+        }
+        return true;
     }
 
     /**

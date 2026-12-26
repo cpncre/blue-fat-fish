@@ -1,0 +1,34 @@
+{
+  "parent": "deepseekfish:blue_fat_fish",
+  "criteria": {
+    "craft_steel_basin": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "deepseekfish:steel_basin"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_steel_basin"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "display": {
+    "icon": {
+      "id": "deepseekfish:steel_basin"
+    },
+    "title": {
+      "translate": "advancement.deepseekfish.steel_basin"
+    },
+    "description": {
+      "translate": "advancement.deepseekfish.steel_basin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

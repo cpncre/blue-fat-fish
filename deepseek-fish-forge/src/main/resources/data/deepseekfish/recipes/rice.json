@@ -3,14 +3,14 @@
   "pattern": [
     "TTT",
     "TTT",
-    "TBT"
+    "TST"
   ],
   "key": {
     "T": {
       "item": "deepseekfish:token"
     },
-    "B": {
-      "item": "minecraft:bowl"
+    "S": {
+      "item": "deepseekfish:steel_basin"
     }
   },
   "result": {

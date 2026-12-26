@@ -20,5 +20,17 @@
   "item.deepseekfish.token": "100M Token",
   "item.deepseekfish.token.tooltip": "Token, come! Token, come!",
   "item.deepseekfish.rice": "Bowl of Rice",
-  "item.deepseekfish.rice.tooltip": "Yay! It's rice! Nom~"
+  "item.deepseekfish.rice.tooltip": "Yay! It's rice! Nom~",
+  "item.deepseekfish.fainted_fish": "Fainted Blue Fat Fish",
+  "item.deepseekfish.steel_basin": "Steel Basin",
+  "item.deepseekfish.steel_basin.tooltip": "This is practically a divine artifact qwq!!",
+  "item.deepseekfish.water_basin": "Water Basin",
+  "item.deepseekfish.lava_basin": "Lava Basin",
+  "item.deepseekfish.milk_basin": "Milk Basin",
+  "item.deepseekfish.big_steel_basin": "Big Steel Basin",
+  "item.deepseekfish.big_steel_basin.tooltip": "Too big to hold anything, can't pick it up~",
+  "item.deepseekfish.rice_fish": "Blue Fat Fish Eating Rice",
+  "item.deepseekfish.fish_rice_bowl": "Blue Fat Fish Rice Bowl",
+  "advancement.deepseekfish.steel_basin": "I'll Make You~~ Fly~~!",
+  "advancement.deepseekfish.steel_basin.description": "Craft a Steel Basin"
 }

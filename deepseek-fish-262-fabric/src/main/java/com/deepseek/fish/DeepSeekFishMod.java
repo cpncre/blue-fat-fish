@@ -8,8 +8,10 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -28,7 +30,30 @@ public class DeepSeekFishMod implements ModInitializer {
         ModItems.register();
         registerKillAdvancement();
         registerAnvilSmash();
+        registerSteelHelmetFall();
         LOGGER.info("蓝色大肥鱼模组加载完成！");
+    }
+
+    /**
+     * 戴着钢盔受到摔落伤害时：免去摔落伤害，并在落点产生爆炸。
+     * 爆炸最大伤害 = 摔落伤害；范围与 TNT 相同，摔落伤害每多 32 点范围再加一个 TNT。
+     */
+    private void registerSteelHelmetFall() {
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+            if (amount <= 0.0F || !source.is(DamageTypeTags.IS_FALL)) {
+                return true;
+            }
+            ItemStack helmet = entity.getItemBySlot(EquipmentSlot.HEAD);
+            if (!helmet.is(ModItems.STEEL_HELMET)) {
+                return true;
+            }
+            if (entity.level() instanceof ServerLevel level) {
+                float radius = FishExplosion.TNT_RADIUS * (1.0F + (int) (amount / 32.0F));
+                FishExplosion.explode(level, entity, entity.getX(), entity.getY(), entity.getZ(),
+                    radius, amount, false, false, true, false, entity, null, false, 1.0F);
+            }
+            return false;
+        });
     }
 
     /**
